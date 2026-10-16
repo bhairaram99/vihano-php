@@ -1,4 +1,6 @@
 @props([
+    'captcha' => [],
+    'preferredCountry' => '',
     'title' => 'Book Your Free Counselling',
     'subtitle' => 'Our dedicated team of counselors is ready to assist you promptly. Reach out today to book your free consultation.',
     'buttonText' => 'Book Free Consultation',
@@ -101,19 +103,19 @@
                         id="preferred_country" 
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-sky-500 focus:ring-2 focus:ring-sky-100 outline-none transition-all bg-white text-slate-700">
                     <option value="">-- Choose Country --</option>
-                    <option value="USA" {{ old('preferred_country') == 'USA' ? 'selected' : '' }}>Study in USA</option>
-                    <option value="UK" {{ old('preferred_country') == 'UK' ? 'selected' : '' }}>Study in UK</option>
-                    <option value="Canada" {{ old('preferred_country') == 'Canada' ? 'selected' : '' }}>Study in Canada</option>
-                    <option value="Australia" {{ old('preferred_country') == 'Australia' ? 'selected' : '' }}>Study in Australia</option>
-                    <option value="Germany" {{ old('preferred_country') == 'Germany' ? 'selected' : '' }}>Study in Germany</option>
-                    <option value="Ireland" {{ old('preferred_country') == 'Ireland' ? 'selected' : '' }}>Study in Ireland</option>
-                    <option value="France" {{ old('preferred_country') == 'France' ? 'selected' : '' }}>Study in France</option>
-                    <option value="Finland" {{ old('preferred_country') == 'Finland' ? 'selected' : '' }}>Study in Finland</option>
-                    <option value="Poland" {{ old('preferred_country') == 'Poland' ? 'selected' : '' }}>Study in Poland</option>
-                    <option value="Malta" {{ old('preferred_country') == 'Malta' ? 'selected' : '' }}>Study in Malta</option>
-                    <option value="New Zealand" {{ old('preferred_country') == 'New Zealand' ? 'selected' : '' }}>Study in New Zealand</option>
-                    <option value="MBBS Abroad" {{ old('preferred_country') == 'MBBS Abroad' ? 'selected' : '' }}>MBBS Abroad (Poland, Georgia, Kazakhstan, Vietnam)</option>
-                    <option value="IELTS / PTE Coaching" {{ old('preferred_country') == 'IELTS / PTE Coaching' ? 'selected' : '' }}>IELTS & PTE Coaching Only</option>
+                    <option value="USA" {{ old('preferred_country', request('country', $preferredCountry)) == 'USA' ? 'selected' : '' }}>Study in USA</option>
+                    <option value="UK" {{ old('preferred_country', request('country', $preferredCountry)) == 'UK' ? 'selected' : '' }}>Study in UK</option>
+                    <option value="Canada" {{ old('preferred_country', request('country', $preferredCountry)) == 'Canada' ? 'selected' : '' }}>Study in Canada</option>
+                    <option value="Australia" {{ old('preferred_country', request('country', $preferredCountry)) == 'Australia' ? 'selected' : '' }}>Study in Australia</option>
+                    <option value="Germany" {{ old('preferred_country', request('country', $preferredCountry)) == 'Germany' ? 'selected' : '' }}>Study in Germany</option>
+                    <option value="Ireland" {{ old('preferred_country', request('country', $preferredCountry)) == 'Ireland' ? 'selected' : '' }}>Study in Ireland</option>
+                    <option value="France" {{ old('preferred_country', request('country', $preferredCountry)) == 'France' ? 'selected' : '' }}>Study in France</option>
+                    <option value="Finland" {{ old('preferred_country', request('country', $preferredCountry)) == 'Finland' ? 'selected' : '' }}>Study in Finland</option>
+                    <option value="Poland" {{ old('preferred_country', request('country', $preferredCountry)) == 'Poland' ? 'selected' : '' }}>Study in Poland</option>
+                    <option value="Malta" {{ old('preferred_country', request('country', $preferredCountry)) == 'Malta' ? 'selected' : '' }}>Study in Malta</option>
+                    <option value="New Zealand" {{ old('preferred_country', request('country', $preferredCountry)) == 'New Zealand' ? 'selected' : '' }}>Study in New Zealand</option>
+                    <option value="MBBS Abroad" {{ old('preferred_country', request('country', $preferredCountry)) == 'MBBS Abroad' ? 'selected' : '' }}>MBBS Abroad (Poland, Georgia, Kazakhstan, Vietnam)</option>
+                    <option value="IELTS / PTE Coaching" {{ old('preferred_country', request('country', $preferredCountry)) == 'IELTS / PTE Coaching' ? 'selected' : '' }}>IELTS & PTE Coaching Only</option>
                 </select>
             </div>
 
@@ -162,7 +164,7 @@
             <label for="captcha" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Security Verification *</label>
             <div class="flex flex-col sm:flex-row items-center gap-3">
                 <div class="flex items-center gap-2">
-                    <img :src="captchaImg" alt="Captcha" class="h-11 rounded-lg border border-slate-300 shadow-inner bg-slate-900 object-contain">
+                    <img src="{{ $captcha['image'] ?? '' }}" :src="captchaImg" alt="Captcha verification code" width="160" height="48" class="h-11 rounded-lg border border-slate-300 shadow-inner bg-slate-900 object-contain">
                     <button type="button" 
                             @click="refreshCaptcha()" 
                             class="p-2 text-sky-600 hover:text-sky-800 hover:bg-sky-50 rounded-lg text-xs font-bold flex items-center gap-1 border border-sky-200 transition-colors"

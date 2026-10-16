@@ -12,6 +12,9 @@ class PageSectionController extends Controller
 {
     public function index(Page $page)
     {
+        if ($page->template === 'managed') {
+            return redirect()->route('admin.pages.content.edit', $page);
+        }
         $sections = $page->sections()->orderBy('sort_order')->get();
         return view('admin.pages.sections', compact('page', 'sections'));
     }

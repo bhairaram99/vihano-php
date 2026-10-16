@@ -125,10 +125,17 @@ The database seeder provisions initial administrator accounts with distinct role
 
 6. **Run Development Server**:
    ```bash
-   php artisan serve --port=8000
+   php artisan serve --host=127.0.0.1 --port=8001
    ```
-   - Public Website: `http://localhost:8000`
-   - Admin Login: `http://localhost:8000/admin/login`
+   - Public Website: `http://127.0.0.1:8001`
+   - Admin Login: `http://127.0.0.1:8001/admin/login`
+
+   For local development, set `APP_URL=http://127.0.0.1:8001` and
+   `SERVER_PORT=8001` in `.env`. `SERVER_PORT` also makes `php artisan serve`
+   (including the server launched by `composer dev`) use port 8001 by default.
+   After changing `.env`, run `php artisan config:clear` and restart any running
+   development server. `APP_URL` controls generated URLs; it does not set the
+   server's listening port.
 
 ---
 
