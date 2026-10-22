@@ -6,6 +6,9 @@
 <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200"><div><h2 class="text-lg font-bold">{{ $page->title }}</h2><p class="text-xs text-slate-500">{{ $page->getUrl() }} · {{ $page->status }}</p></div><div class="flex gap-4 text-sm"><a class="text-sky-700" href="{{ route('admin.pages.edit', $page) }}">Page & SEO settings</a><a class="text-sky-700" href="{{ $page->getUrl() }}" target="_blank" rel="noopener">Preview page ↗</a></div></div>
     <div class="vo-admin-help">Edit text, image paths, and links below. Disable a section to hide it. Each save creates a revision. Use the advanced editor to add, remove, or reorder sections and list entries. Image paths can come from Media Library or public assets.</div>
+    @if(collect($page->content_json['blocks'] ?? [])->contains('type', 'country_videos'))
+        <div class="vo-admin-help"><strong>YouTube videos:</strong> Open a country_videos section, then an item under Items, and paste its YouTube link into Url. Watch, share, Shorts, and embed links are supported. Leave Url empty to keep the “Video coming soon” preview.</div>
+    @endif
     <form method="POST" action="{{ route('admin.pages.content.update', $page) }}" x-data="{ mode: '{{ old('mode', 'fields') }}' }" class="space-y-6">
         @csrf @method('PUT')
         <div class="flex gap-5 items-center bg-white rounded-xl border border-slate-200 p-4"><label class="text-sm"><input type="radio" name="mode" value="fields" x-model="mode"> Visual fields</label><label class="text-sm"><input type="radio" name="mode" value="json" x-model="mode"> Advanced JSON</label></div>

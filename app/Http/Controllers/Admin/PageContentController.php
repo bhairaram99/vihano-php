@@ -39,14 +39,43 @@ class PageContentController extends Controller
                 $rules['items.*.'.$field] = 'sometimes|nullable|string|max:20000';
             }
             $rules['items.*.stars'] = 'sometimes|integer|between:0,5';
+            if ($block['type'] === 'country_tables') {
+                $rules += [
+                    'tables' => 'required|array|min:1|max:2',
+                    'tables.*' => 'required|array',
+                    'tables.*.heading' => 'required|string|max:500',
+                    'tables.*.columns' => 'required|array|min:2|max:4',
+                    'tables.*.columns.*' => 'required|string|max:500',
+                    'tables.*.rows' => 'required|array|min:1|max:100',
+                    'tables.*.rows.*' => 'required|array|min:2|max:4',
+                    'tables.*.rows.*.*' => 'required|string|max:2000',
+                    'tables.*.note' => 'sometimes|nullable|string|max:2000',
+                ];
+            }
             $required = match ($block['type']) {
-                'cards', 'pathways', 'destinations' => ['title'],
-                'reviews' => ['name', 'review'], 'faqs' => ['question', 'answer'], default => [],
+                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos' => ['title'],
+                'reviews', 'country_reviews' => ['name', 'review'], 'faqs' => ['question', 'answer'], default => [],
             };
             foreach ($required as $field) $rules['items.*.'.$field] = 'required|string|max:20000';
             $validator = Validator::make($block['data'], $rules);
             if ($validator->fails()) {
                 throw ValidationException::withMessages(['content' => 'Section '.($index + 1).': '.$validator->errors()->first()]);
+            }
+            if ($block['type'] === 'country_tables') {
+                foreach ($block['data']['tables'] as $table) {
+                    foreach ($table['rows'] as $row) {
+                        if (count($row) !== count($table['columns'])) {
+                            throw ValidationException::withMessages(['content' => 'Each table row must have one value for each column.']);
+                        }
+                    }
+                }
+            }
+            if ($block['type'] === 'country_videos') {
+                foreach ($block['data']['items'] ?? [] as $video) {
+                    if (!empty($video['url']) && Website::youtubeEmbedUrl($video['url']) === null) {
+                        throw ValidationException::withMessages(['content' => 'Video links must be valid YouTube watch, share, Shorts, or embed URLs. Leave the URL empty to show a coming-soon card.']);
+                    }
+                }
             }
             $block['enabled'] = filter_var($block['enabled'], FILTER_VALIDATE_BOOLEAN);
         }

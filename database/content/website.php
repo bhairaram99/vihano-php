@@ -34,7 +34,7 @@ $countries = [
     ['Ireland', 'ireland', 'Study-in-Ireland.jpg', 'ireland.png', 'Take your next step with a clear study plan.'],
     ['Finland', 'finland', 'Study-in-Finland.jpg', 'finland.png', 'Discover an inspiring place to learn.'],
 ];
-$countryCards = array_map(fn ($c) => ['title' => 'Study in '.$c[0], 'url' => '/study-abroad/'.$c[1], 'image' => 'assets/home/'.$c[2], 'flag' => 'assets/country/'.$c[3], 'description' => $c[4]], $countries);
+$countryCards = array_map(fn ($c) => ['title' => 'Study in '.$c[0], 'url' => '/study-abroad/'.$c[1], 'image' => 'assets/home/'.$c[2], 'flag' => 'assets/country/country-flags/'.$c[3], 'description' => $c[4]], $countries);
 $serviceDefinitions = [
     ['Career Counselling', 'career-counseling', 'chat', 'Find the course and career path that feel right for you.', 'Your study plan should reflect your academic background, interests, budget, and long-term ambitions. We help you bring these together and identify practical next steps.'],
     ['Student Accommodation', 'student-accommodation', 'home', 'Prepare for a comfortable home away from home.', 'Explore accommodation choices, location, budget, and the practical questions to ask before arranging your stay abroad.'],
@@ -107,7 +107,7 @@ foreach ($countries as [$name, $slug, $image, $flag, $description]) {
             ['title' => 'Plan your budget', 'description' => 'Consider tuition, living expenses, travel, insurance, and available funding.'],
             ['title' => 'Prepare your application', 'description' => 'Organise academic records, language results, supporting documents, and application timelines.'],
         ]]), $consultation('Let’s plan your journey to '.$name),
-    ], ['country' => $name, 'flag' => 'assets/country/'.$flag]);
+    ], ['country' => $name, 'flag' => 'assets/country/country-flags/'.$flag]);
 }
 $coachingMenu = [];
 foreach (['online' => ['IELTS', 'PTE', 'GRE', 'SAT', 'TOEFL'], 'offline' => ['IELTS', 'PTE', 'Spoken English']] as $mode => $courses) {
@@ -150,6 +150,7 @@ foreach (['study-abroad-guide' => ['Study Abroad Guide', 'Start by identifying y
     $add('knowledge-center/'.$slug, $title, [$banner($title, 'A practical starting point for your study abroad planning.'), $block('features', ['heading' => 'Your planning checklist', 'items' => array_map(fn ($text, $i) => ['title' => 'Step '.($i + 1), 'description' => $text], $resource, array_keys($resource))]), $consultation()]);
 }
 $add('contact-us', 'Contact Us', [$banner('Your next chapter starts with hello.', 'Visit us in Gandhinagar or get in touch with our team.'), $block('contact', ['heading' => 'Let’s talk about your plans.']), $consultation()]);
+$pages = array_replace($pages, require __DIR__.'/countries.php');
 return ['pages' => $pages, 'menu' => [
     ['title' => 'About Us', 'url' => '/about-us'],
     ['title' => 'Country', 'url' => '/study-abroad', 'children' => array_map(fn ($c) => ['title' => $c['title'], 'url' => $c['url']], $countryCards)],
