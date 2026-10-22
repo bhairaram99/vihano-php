@@ -44,16 +44,16 @@ class PageContentController extends Controller
                     'tables' => 'required|array|min:1|max:2',
                     'tables.*' => 'required|array',
                     'tables.*.heading' => 'required|string|max:500',
-                    'tables.*.columns' => 'required|array|min:2|max:4',
+                    'tables.*.columns' => 'required|array|min:2|max:5',
                     'tables.*.columns.*' => 'required|string|max:500',
                     'tables.*.rows' => 'required|array|min:1|max:100',
-                    'tables.*.rows.*' => 'required|array|min:2|max:4',
+                    'tables.*.rows.*' => 'required|array|min:2|max:5',
                     'tables.*.rows.*.*' => 'required|string|max:2000',
                     'tables.*.note' => 'sometimes|nullable|string|max:2000',
                 ];
             }
             $required = match ($block['type']) {
-                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos' => ['title'],
+                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos', 'country_scholarships' => ['title'],
                 'reviews', 'country_reviews' => ['name', 'review'], 'faqs' => ['question', 'answer'], default => [],
             };
             foreach ($required as $field) $rules['items.*.'.$field] = 'required|string|max:20000';

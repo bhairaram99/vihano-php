@@ -1,6 +1,6 @@
 <?php
 
-// Editable installation content for the three detailed destination guides.
+// Editable installation content for the detailed destination guides.
 $block = fn (string $type, array $data) => ['type' => $type, 'enabled' => true, 'data' => $data];
 $table = fn (string $heading, array $columns, array $rows, string $note = '') => compact('heading', 'columns', 'rows', 'note');
 $items = fn (array $values) => array_map(fn ($title) => compact('title'), $values);
@@ -127,8 +127,8 @@ $poland = [
     ]]), $consultation,
 ];
 
-return [
+return array_replace([
     'study-abroad/usa' => ['title' => 'Study in USA', 'content' => ['country' => 'USA', 'flag' => 'assets/country/country-flags/united-states.png', 'blocks' => $usa]],
     'study-abroad/australia' => ['title' => 'Study in Australia', 'content' => ['country' => 'Australia', 'flag' => 'assets/country/country-flags/australia.png', 'blocks' => $australia]],
     'study-abroad/poland' => ['title' => 'Study in Poland', 'content' => ['country' => 'Poland', 'flag' => 'assets/country/country-flags/poland.png', 'blocks' => $poland]],
-];
+], require __DIR__.'/country-guides.php', require __DIR__.'/country-europe.php');

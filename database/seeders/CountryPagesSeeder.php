@@ -11,33 +11,45 @@ class CountryPagesSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function () {
-            if (SiteSetting::where('key', 'country_pages_design_v1')->exists()) return;
-
-            foreach (require database_path('content/countries.php') as $slug => $definition) {
-                $page = Page::firstOrCreate(['slug' => $slug], [
-                    'title' => $definition['title'], 'template' => 'managed',
-                    'status' => 'published', 'published_at' => now(),
-                ]);
-                if ($page->content_json !== $definition['content']) {
-                    if (!$page->wasRecentlyCreated) {
-                        $page->load(['seo', 'sections']);
-                        PageRevision::create([
-                            'page_id' => $page->id, 'user_id' => null,
-                            'title' => 'Before country page redesign',
-                            'snapshot' => ['page' => $page->toArray(), 'seo' => $page->seo?->toArray(), 'sections' => $page->sections->toArray()],
-                            'created_at' => now(),
-                        ]);
-                    }
-                    $page->update(['template' => 'managed', 'content_json' => $definition['content']]);
+            $definitions = require database_path('content/countries.php');
+            $batches = [
+                'country_pages_design_v1' => ['study-abroad/usa', 'study-abroad/australia', 'study-abroad/poland'],
+                'country_pages_design_v2' => ['study-abroad/canada', 'study-abroad/new-zealand', 'study-abroad/germany', 'study-abroad/uk'],
+                'country_pages_design_v3' => ['study-abroad/france', 'study-abroad/malta', 'study-abroad/ireland', 'study-abroad/finland'],
+            ];
+            foreach ($batches as $marker => $slugs) {
+                if (SiteSetting::where('key', $marker)->exists()) continue;
+                foreach ($slugs as $slug) {
+                    $this->upgradePage($slug, $definitions[$slug]);
                 }
-                $page->seo()->firstOrCreate([], [
-                    'seo_title' => $definition['title'].' | Vihaan Overseas',
-                    'meta_description' => 'Explore universities, courses, tuition fees and intakes for '.$definition['title'].' with Vihaan Overseas, Gandhinagar.',
-                    'robots_index' => true, 'robots_follow' => true, 'sitemap_include' => true,
-                ]);
+                SiteSetting::create(['group' => 'system', 'key' => $marker, 'value' => '1', 'type' => 'text']);
             }
-            SiteSetting::create(['group' => 'system', 'key' => 'country_pages_design_v1', 'value' => '1', 'type' => 'text']);
         });
         SiteSetting::clearCache();
+    }
+
+    private function upgradePage(string $slug, array $definition): void
+    {
+        $page = Page::firstOrCreate(['slug' => $slug], [
+            'title' => $definition['title'], 'template' => 'managed',
+            'status' => 'published', 'published_at' => now(),
+        ]);
+        if ($page->content_json !== $definition['content']) {
+            if (!$page->wasRecentlyCreated) {
+                $page->load(['seo', 'sections']);
+                PageRevision::create([
+                    'page_id' => $page->id, 'user_id' => null,
+                    'title' => 'Before country page redesign',
+                    'snapshot' => ['page' => $page->toArray(), 'seo' => $page->seo?->toArray(), 'sections' => $page->sections->toArray()],
+                    'created_at' => now(),
+                ]);
+            }
+            $page->update(['template' => 'managed', 'content_json' => $definition['content']]);
+        }
+        $page->seo()->firstOrCreate([], [
+            'seo_title' => $definition['title'].' | Vihaan Overseas',
+            'meta_description' => 'Explore universities, courses, tuition fees and intakes for '.$definition['title'].' with Vihaan Overseas, Gandhinagar.',
+            'robots_index' => true, 'robots_follow' => true, 'sitemap_include' => true,
+        ]);
     }
 }

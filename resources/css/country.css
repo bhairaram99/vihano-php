@@ -54,6 +54,19 @@
 .vo-country-logo-list li { flex: 0 0 calc((100% - 88px) / 5); scroll-snap-align: start; display: grid; place-items: center; min-width: 150px; padding: 14px; background: #fff; border-radius: 7px; border: 1px solid #e5eded; }
 .vo-country-logo-list img { object-fit: contain; width: 100%; height: 75px; }
 .vo-country-tables + .vo-country-tables { padding-top: 0; }
+.vo-country-university { background: var(--country-pale); padding-block: 65px; }
+.vo-country-university-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 65px; }
+.vo-country-university-icon { display: grid; place-items: center; width: 65px; height: 65px; color: var(--vo-teal); background: #dfecef; border-radius: 16px 16px 16px 3px; margin-bottom: 23px; }
+.vo-country-university-icon svg { width: 35px; height: 35px; }
+.vo-country-university-copy { border-left: 3px solid var(--country-cyan); padding-left: 33px; }
+.vo-country-university-copy h3 { font-size: 24px; line-height: 1.4; font-weight: 750; margin-bottom: 15px; }
+.vo-country-university-copy p { color: #4e636c; font-size: 15px; line-height: 1.9; }
+.vo-country-scholarships h2 { font-size: 30px; text-align: center; margin-bottom: 27px; }
+.vo-country-scholarship-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #dce6e7; border-radius: 7px; overflow: hidden; }
+.vo-country-scholarship-list li { display: flex; align-items: center; gap: 15px; padding: 20px 24px; border: 1px solid #e7eeee; font-size: 14px; line-height: 1.7; background: #f7fafa; }
+.vo-country-scholarship-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.vo-country-scholarship-list svg { color: #27849a; }
+.vo-country-scholarships + .vo-country-tables { padding-top: 0; }
 .vo-country-tables > div > h2 { margin-bottom: 34px; text-align: center; }
 .vo-country-table-grid { display: grid; gap: 35px; }
 .vo-country-table-pair { grid-template-columns: 1fr 1fr; }
@@ -113,6 +126,7 @@
 .vo-country-review-card details[open] .vo-country-review-excerpt { display: none; }
 .vo-country-review-card details[open] p { margin-top: 12px; }
 .vo-country-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; margin-top: 30px; }
+.vo-country-video-grid.vo-country-video-single { grid-template-columns: minmax(0, 1fr); max-width: 740px; margin-inline: auto; }
 .vo-country-video-card { min-width: 0; overflow: hidden; border: 1px solid #dce7e8; border-radius: 9px; background: #fff; }
 .vo-country-video-card iframe, .vo-country-video-preview { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .vo-country-video-preview { position: relative; isolation: isolate; display: grid; place-items: center; background: var(--vo-dark); }
@@ -180,6 +194,14 @@
     .vo-country-logo-list li { flex-basis: 43%; min-width: 125px; }
     .vo-country-logo-list img { height: 62px; }
     .vo-country-table-pair { grid-template-columns: 1fr; }
+    .vo-country-university { padding-block: 45px; }
+    .vo-country-university-grid { grid-template-columns: 1fr; gap: 28px; }
+    .vo-country-university-copy { padding-left: 20px; }
+    .vo-country-university-copy h3 { font-size: 21px; }
+    .vo-country-university-copy p { font-size: 14px; }
+    .vo-country-scholarships h2 { font-size: 27px; text-align: left; }
+    .vo-country-scholarship-list { grid-template-columns: 1fr; }
+    .vo-country-scholarship-list li { padding: 17px 20px; font-size: 13px; }
     .vo-country-table-card h3 { font-size: 18px; }
     .vo-country table { font-size: 11px; min-width: 320px; }
     .vo-country thead th, .vo-country tbody th, .vo-country td { padding: 11px 13px; }

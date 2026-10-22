@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 class Website
 {
-    public const BLOCKS = ['hero', 'banner', 'pathways', 'intro', 'destinations', 'consultation', 'stats', 'cards', 'features', 'coaching', 'reviews', 'cta', 'faqs', 'story', 'founder', 'contact', 'country_hero', 'country_intro', 'country_facts', 'country_courses', 'university_logos', 'country_tables', 'admission_steps', 'country_cta', 'country_documents', 'country_reviews', 'country_videos'];
+    public const BLOCKS = ['hero', 'banner', 'pathways', 'intro', 'destinations', 'consultation', 'stats', 'cards', 'features', 'coaching', 'reviews', 'cta', 'faqs', 'story', 'founder', 'contact', 'country_hero', 'country_intro', 'country_facts', 'country_courses', 'university_logos', 'country_tables', 'admission_steps', 'country_cta', 'country_documents', 'country_reviews', 'country_videos', 'country_university', 'country_scholarships'];
 
     public static function youtubeEmbedUrl(?string $url): ?string
     {

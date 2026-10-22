@@ -1,6 +1,6 @@
 <section class="vo-country-section vo-country-videos"><div class="vo-container">
     <p class="vo-eyebrow">{{ $data['eyebrow'] ?? '' }}</p><h2>{{ $data['heading'] ?? '' }}</h2>
-    <div class="vo-country-video-grid">@foreach(($data['items'] ?? []) as $item)
+    <div class="vo-country-video-grid {{ count($data['items'] ?? []) === 1 ? 'vo-country-video-single' : '' }}">@foreach(($data['items'] ?? []) as $item)
         @php($embedUrl = \App\Services\Website::youtubeEmbedUrl($item['url'] ?? ''))
         <article class="vo-country-video-card">
             @if($embedUrl)<iframe src="{{ $embedUrl }}" title="{{ $item['title'] }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
