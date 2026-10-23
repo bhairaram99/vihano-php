@@ -1,4 +1,13 @@
-@if(collect($page->content_json['blocks'] ?? [])->whereIn('type', ['coaching_detail', 'spoken_hero', 'medical_hero'])->isNotEmpty())
+@if(str_starts_with($page->slug, 'services/'))
+    @include('website.blocks.coaching_consultation', ['data' => array_replace([
+        'contact_location' => 'Study abroad guidance at our Gandhinagar centre',
+        'contact_steps' => [
+            ['title' => 'Share your plans', 'description' => 'Tell us about your destination, timeline, and questions.'],
+            ['title' => 'Talk through your options', 'description' => 'Discuss the support you need with our team.'],
+            ['title' => 'Plan your next step', 'description' => 'Prepare for the next stage of your study abroad journey.'],
+        ],
+    ], $data)])
+@elseif(collect($page->content_json['blocks'] ?? [])->whereIn('type', ['coaching_detail', 'spoken_hero', 'medical_hero'])->isNotEmpty())
     @include('website.blocks.coaching_consultation')
 @else
 <section class="vo-section vo-consultation"><div class="vo-container vo-consultation-grid">

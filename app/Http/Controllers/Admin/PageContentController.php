@@ -53,10 +53,28 @@ class PageContentController extends Controller
                 ];
             }
             $required = match ($block['type']) {
-                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos', 'country_scholarships', 'spoken_features', 'spoken_method', 'spoken_enrollment' => ['title'],
+                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos', 'country_scholarships', 'spoken_features', 'spoken_method', 'spoken_enrollment', 'service_options' => ['title'],
                 'reviews', 'country_reviews' => ['name', 'review'], 'faqs' => ['question', 'answer'], default => [],
             };
             foreach ($required as $field) $rules['items.*.'.$field] = 'required|string|max:20000';
+            if ($block['type'] === 'service_hero') {
+                foreach (['label', 'heading', 'description', 'image', 'image_alt', 'button_text', 'button_url'] as $field) {
+                    $rules[$field] = 'required|string|max:20000';
+                }
+            }
+            if ($block['type'] === 'service_intro') {
+                $rules['heading'] = 'required|string|max:20000';
+                $rules['paragraphs'] = 'required|array|min:1|max:20';
+                $rules['image'] = 'required|string|max:20000';
+                $rules['image_alt'] = 'required|string|max:2000';
+            }
+            if ($block['type'] === 'service_options') {
+                $rules['items'] = 'required|array|min:1|max:30';
+                $rules['heading'] = 'required|string|max:20000';
+            }
+            if ($block['type'] === 'service_cta') {
+                foreach (['heading', 'button_text', 'button_url'] as $field) $rules[$field] = 'required|string|max:20000';
+            }
             if ($block['type'] === 'spoken_curriculum') {
                 $rules += ['curriculum' => 'required|array|min:1|max:30', 'curriculum.*' => 'required|string|max:1000', 'skills' => 'required|array|min:1|max:30', 'skills.*' => 'required|string|max:1000', 'duration' => 'required|string|max:100', 'ideal_for' => 'required|string|max:2000'];
             }

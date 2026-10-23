@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 class Website
 {
-    public const BLOCKS = ['hero', 'banner', 'pathways', 'intro', 'destinations', 'consultation', 'stats', 'cards', 'features', 'coaching', 'reviews', 'cta', 'faqs', 'story', 'founder', 'contact', 'country_hero', 'country_intro', 'country_facts', 'country_courses', 'university_logos', 'country_tables', 'admission_steps', 'country_cta', 'country_documents', 'country_reviews', 'country_videos', 'country_university', 'country_scholarships', 'coaching_detail', 'spoken_hero', 'spoken_features', 'spoken_method', 'spoken_curriculum', 'spoken_skills', 'spoken_enrollment', 'medical_hero', 'medical_destinations', 'medical_support'];
+    public const BLOCKS = ['hero', 'banner', 'pathways', 'intro', 'destinations', 'consultation', 'stats', 'cards', 'features', 'coaching', 'reviews', 'cta', 'faqs', 'story', 'founder', 'contact', 'country_hero', 'country_intro', 'country_facts', 'country_courses', 'university_logos', 'country_tables', 'admission_steps', 'country_cta', 'country_documents', 'country_reviews', 'country_videos', 'country_university', 'country_scholarships', 'coaching_detail', 'spoken_hero', 'spoken_features', 'spoken_method', 'spoken_curriculum', 'spoken_skills', 'spoken_enrollment', 'medical_hero', 'medical_destinations', 'medical_support', 'service_hero', 'service_intro', 'service_options', 'service_cta'];
 
     public static function youtubeEmbedUrl(?string $url): ?string
     {

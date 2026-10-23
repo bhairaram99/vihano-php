@@ -1,0 +1,1 @@
+<section class="vsv-cta"><div class="vo-container vsv-cta-inner"><div><p class="vo-eyebrow">LET’S PLAN YOUR NEXT STEP</p><h2>{{ $data['heading'] ?? '' }}</h2></div><a class="vo-button" href="{{ \App\Services\Website::url($data['button_url'] ?? '/contact-us#consultation-form') }}">{{ $data['button_text'] ?? 'Get in touch' }}<x-home-icon /></a></div></section>

@@ -6,6 +6,7 @@
 @import './coaching-refinements.css';
 @import './spoken-english.css';
 @import './medical.css';
+@import './services.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

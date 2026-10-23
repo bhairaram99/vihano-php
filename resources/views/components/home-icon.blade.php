@@ -1,6 +1,42 @@
 @props(['name' => 'arrow'])
 <svg {{ $attributes }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     @switch($name)
+        @case('calendar')
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m3 0h1M7 17h2m3 0h2"/>
+            @break
+        @case('pen')
+            <path d="m14 5 5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15l-1 5ZM3 22h18"/>
+            @break
+        @case('letter')
+            <rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 6 9 8 9-8M3 19l6-6m12 6-6-6"/>
+            @break
+        @case('checklist')
+            <rect x="5" y="3" width="15" height="19" rx="2"/><path d="m8 8 1 1 2-2m-3 7 1 1 2-2m-3 6 1 1 2-2M14 8h3m-3 6h3m-3 5h3"/>
+            @break
+        @case('document')
+            <path d="M14 2H5v20h15V8l-6-6Zm0 0v6h6M8 12h9m-9 4h9m-9 3h5"/><circle cx="9" cy="7" r="2"/>
+            @break
+        @case('bed')
+            <path d="M3 17v4m18-4v4M3 13V5h18v8M2 13h20v5H2v-5Z"/><rect x="5" y="8" width="6" height="5" rx="1"/><rect x="13" y="8" width="6" height="5" rx="1"/>
+            @break
+        @case('key')
+            <path d="m3 11 9-8 9 8M5 10v11h14V10"/><circle cx="10" cy="14" r="2"/><path d="M12 14h5m-2 0v2"/>
+            @break
+        @case('people')
+            <circle cx="12" cy="7" r="3"/><path d="M6 21v-4a6 6 0 0 1 12 0v4H6Z"/><path d="M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M2 20v-4a4 4 0 0 1 3-4m17 8v-4a4 4 0 0 0-3-4"/>
+            @break
+        @case('heart')
+            <path d="M12 21 3 12C-3 4 8-1 12 6c4-7 15-2 9 6l-9 9Z"/><path d="M4 12h4l2-4 3 8 2-4h5"/>
+            @break
+        @case('scale')
+            <path d="M12 3v18m-6 0h12M3 7h18M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z"/><path d="M2 15a4 4 0 0 0 8 0m4 0a4 4 0 0 0 8 0"/>
+            @break
+        @case('wallet')
+            <path d="M20 8V4L4 2v6m-1 0h18v14H3V8Z"/><path d="M21 12h-6v6h6"/><circle cx="17" cy="15" r=".6"/>
+            @break
+        @case('luggage')
+            <rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 6V2h6v4M8 21v1m8-1v1M9 10v7m6-7v7"/>
+            @break
         @case('graduate')
             <path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v6c3 3 9 3 12 0v-6M22 9v7"/>
             @break

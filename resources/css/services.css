@@ -1,0 +1,69 @@
+.vo-service-page { color: #123d4b; }
+.vo-service-page h2 { font: 800 clamp(28px, 3vw, 42px)/1.22 'Manrope', sans-serif; letter-spacing: -1px; }
+.vsv-hero { position: relative; isolation: isolate; background: #103d4e; overflow: hidden; color: white; }
+.vsv-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 48%; z-index: -2; }
+.vsv-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #092f40f2, #092f40ce 33%, #092f405c 70%, #092f4030); }
+.vsv-hero-content { padding-block: 75px 80px; min-height: 465px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.vsv-hero .vo-eyebrow { color: #a8e1e4; margin-bottom: 21px; font-size: 11px; }
+.vsv-hero h1 { font: 800 clamp(37px, 3.8vw, 58px)/1.12 'Manrope', sans-serif; letter-spacing: -1.5px; max-width: 640px; }
+.vsv-hero-description { max-width: 515px; color: #deecef; font-size: 17px; line-height: 1.8; margin: 24px 0 30px; }
+.vsv-hero .vo-button { border-radius: 10px; }
+.vsv-intro { padding: 80px 0; }
+.vsv-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 60px; }
+.vsv-intro-photo { position: relative; padding: 0 16px 16px 0; }
+.vsv-intro-photo::after { content: ''; position: absolute; inset: 24px 0 0 24px; background: #e4efed; border-radius: 24px; z-index: 0; }
+.vsv-intro-photo img { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 1.12; height: auto; object-fit: cover; object-position: 75% center; border-radius: 24px; }
+.vsv-intro-copy .vo-eyebrow { font-size: 11px; margin-bottom: 16px; }
+.vsv-intro-copy > p:not(.vo-eyebrow) { font-size: 15px; line-height: 1.9; color: #60727c; margin-top: 20px; }
+.vsv-intro-copy > .vsv-intro-subheading { color: #d93641 !important; font-size: 16px !important; font-weight: 700; line-height: 1.6 !important; }
+.vo-service-page .vo-about { padding-block: 75px; }
+.vo-service-page .vo-about-visual img { width: 100%; height: auto; aspect-ratio: 1.12; object-fit: cover; border-radius: 24px; }
+.vsv-options { padding: 70px 0 80px; }
+.vsv-section-heading { max-width: 850px; margin: 0 auto 35px; text-align: center; }
+.vsv-section-heading .vo-eyebrow { margin-bottom: 15px; font-size: 11px; }
+.vsv-option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.vsv-option-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 940px; margin-inline: auto; }
+.vsv-option-card { display: flex; align-items: center; gap: 20px; min-height: 124px; padding: 26px; border-radius: 15px; background: #103d4e; color: white; box-shadow: 0 8px 22px #103d4e08; }
+.vsv-option-icon { display: grid; place-items: center; width: 54px; height: 54px; flex-shrink: 0; border: 1px solid #a8e1e445; border-radius: 14px; color: #b2e7ea; }
+.vsv-option-icon svg, .vsv-option-icon img { width: 32px; height: 32px; object-fit: contain; }
+.vsv-option-card h3 { font-size: 17px; line-height: 1.5; font-weight: 650; }
+.vsv-cta { padding: 43px 0; background: #f34045; color: white; }
+.vsv-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.vsv-cta .vo-eyebrow { color: #ffe1de; font-size: 10px; margin-bottom: 10px; }
+.vo-service-page .vsv-cta h2 { font-size: clamp(26px, 2.5vw, 35px); color: white; max-width: 700px; }
+.vsv-cta .vo-button { flex-shrink: 0; background: white; color: #c72d35; border-radius: 10px; font-size: 14px; }
+.vsv-cta .vo-button:hover { background: #fff2ef; }
+.vo-service-page .vo-country-review-list { align-items: stretch; }
+.vo-service-page .vo-country-review-card { height: 340px; display: flex; flex-direction: column; }
+.vo-service-page .vo-country-review-card > .vo-country-stars { margin-top: 14px; }
+.vo-service-page .vo-country-review-card details { flex: 1; min-height: 0; position: relative; }
+.vo-service-page .vo-country-review-card summary { cursor: pointer; }
+.vo-service-page .vo-country-review-excerpt { height: 117px; }
+.vo-service-page .vo-country-review-more { margin-top: 17px; padding-top: 12px; border-top: 1px solid #edf1f2; }
+.vo-service-page .vo-country-review-card details[open] summary { position: absolute; bottom: 0; width: 100%; }
+.vo-service-page .vo-country-review-card details[open] p { margin: 0; height: 117px; overflow-y: auto; padding-right: 10px; scrollbar-width: thin; }
+@media (max-width: 1050px) {
+    .vsv-intro-grid { gap: 35px; }
+    .vsv-option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vsv-option-card { padding: 24px 20px; }
+    .vsv-cta-inner { gap: 25px; }
+}
+@media (max-width: 640px) {
+    .vsv-hero-content { min-height: 465px; padding-block: 48px; }
+    .vsv-hero h1 { font-size: 37px; letter-spacing: -1px; max-width: 100%; overflow-wrap: break-word; }
+    .vsv-hero-description { font-size: 16px; }
+    .vsv-hero::after { background: linear-gradient(90deg, #092f40e8, #092f40b8); }
+    .vsv-hero-image { object-position: 70% center; }
+    .vsv-intro { padding: 48px 0; }
+    .vsv-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+    .vsv-intro-photo img { aspect-ratio: 1.2; }
+    .vsv-options { padding: 48px 0; }
+    .vsv-option-grid { grid-template-columns: 1fr; gap: 12px; }
+    .vsv-option-card { min-height: 96px; padding: 20px; gap: 17px; }
+    .vsv-option-card h3 { font-size: 16px; }
+    .vsv-option-icon { width: 48px; height: 48px; }
+    .vsv-cta { padding: 35px 0; }
+    .vsv-cta-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .vsv-cta .vo-button { max-width: 100%; font-size: 13px; }
+    .vo-service-page .vo-country-review-card { height: 350px; }
+}
