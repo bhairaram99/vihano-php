@@ -36,7 +36,7 @@
                     @foreach([['stat_universities', 'Universities to explore', 'bank'], ['stat_students_counseled', 'Students counselled', 'chat'], ['stat_students_enrolled', 'Students enrolled', 'graduate'], ['stat_visa_approvals', 'Visa approvals', 'plane']] as [$key, $label, $icon])
                     <div><x-home-icon :name="$icon" /><span><strong>{{ $site[$key] ?? '' }}</strong>{{ $label }}</span></div>@endforeach
                 </div></div>@endif
-                <a class="vo-dropdown-view-all" href="{{ \App\Services\Website::url($item->url) }}">Explore {{ $item->title }} <span>↗</span></a>
+                @if($item->url !== '/study-mbbs-abroad')<a class="vo-dropdown-view-all" href="{{ \App\Services\Website::url($item->url) }}">Explore {{ $item->title }} <span>↗</span></a>@endif
             </div>
         @endif
         </div>
@@ -50,7 +50,7 @@
 <nav id="mobile-navigation" class="vo-mobile-nav" aria-label="Mobile navigation" x-show="mobileOpen" x-cloak @click="if ($event.target.closest('a')) mobileOpen = false">
     @foreach($headerItems as $item)
         @if($item->children->isEmpty())<a href="{{ \App\Services\Website::url($item->url) }}">{{ $item->title }}</a>
-        @else<details><summary>{{ $item->title }}<span>+</span></summary><a href="{{ \App\Services\Website::url($item->url) }}">Explore {{ $item->title }} ↗</a>
+        @else<details><summary>{{ $item->title }}<span>+</span></summary>@if($item->url !== '/study-mbbs-abroad')<a href="{{ \App\Services\Website::url($item->url) }}">Explore {{ $item->title }} ↗</a>@endif
             @foreach($item->children as $child)
                 @if($child->children->isEmpty())<a href="{{ \App\Services\Website::url($child->url) }}">{{ $child->title }}</a>
                 @else<details><summary>{{ $child->title }}<span>+</span></summary><a href="{{ \App\Services\Website::url($child->url) }}">Explore {{ $child->title }} ↗</a>@foreach($child->children as $leaf)<a href="{{ \App\Services\Website::url($leaf->url) }}">{{ $leaf->title }}</a>@endforeach</details>@endif

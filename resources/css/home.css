@@ -149,6 +149,7 @@ html:has(.vo-home) { scroll-behavior: smooth; scroll-padding-top: 100px; }
 .vo-stat:first-child { justify-content: flex-start; }
 .vo-stat:last-child { border: 0; }
 .vo-stat > svg { width: 37px; height: 37px; stroke-width: 1; }
+.vo-stat > .vo-stat-image { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
 .vo-stat strong { display: block; font: 750 32px/1.3 'Manrope', sans-serif; letter-spacing: -.8px; }
 .vo-stat span { display: block; font-size: 13.5px; font-weight: 600; margin-top: 3px; color: #ffffff; }
 .vo-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px; }
@@ -291,6 +292,7 @@ html:has(.vo-home) { scroll-behavior: smooth; scroll-padding-top: 100px; }
     .vo-home .vo-form-shell h3 { font-size: 21px; }
     .vo-stat { gap: 12px; }
     .vo-stat > svg { width: 29px; height: 29px; }
+    .vo-stat > .vo-stat-image { width: 38px; height: 38px; }
     .vo-stat strong { font-size: 26px; }
     .vo-stat span { font-size: 12px; }
     .vo-services-grid { grid-template-columns: repeat(2, 1fr); }

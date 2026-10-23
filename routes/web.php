@@ -134,4 +134,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 |--------------------------------------------------------------------------
 */
 Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/coaching/online/{course?}', fn () => redirect()->away('https://coaching.vihaaneducation.com/'));
+Route::redirect('/coaching/ielts', '/coaching/offline/ielts');
+Route::redirect('/coaching/pte-classes', '/coaching/offline/pte');
+Route::redirect('/coaching/spoken-english', '/coaching/offline/spoken-english');
 Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '.*')->name('page.show');

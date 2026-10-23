@@ -53,10 +53,27 @@ class PageContentController extends Controller
                 ];
             }
             $required = match ($block['type']) {
-                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos', 'country_scholarships' => ['title'],
+                'cards', 'pathways', 'destinations', 'country_facts', 'country_courses', 'university_logos', 'admission_steps', 'country_documents', 'country_videos', 'country_scholarships', 'spoken_features', 'spoken_method', 'spoken_enrollment' => ['title'],
                 'reviews', 'country_reviews' => ['name', 'review'], 'faqs' => ['question', 'answer'], default => [],
             };
             foreach ($required as $field) $rules['items.*.'.$field] = 'required|string|max:20000';
+            if ($block['type'] === 'spoken_curriculum') {
+                $rules += ['curriculum' => 'required|array|min:1|max:30', 'curriculum.*' => 'required|string|max:1000', 'skills' => 'required|array|min:1|max:30', 'skills.*' => 'required|string|max:1000', 'duration' => 'required|string|max:100', 'ideal_for' => 'required|string|max:2000'];
+            }
+            if ($block['type'] === 'spoken_skills') {
+                $rules += ['image' => 'required|string|max:20000', 'skills' => 'required|array|min:1|max:30', 'skills.*' => 'required|string|max:1000'];
+            }
+            if ($block['type'] === 'medical_destinations') {
+                $rules += ['items' => 'required|array|min:1|max:20', 'items.*.title' => 'required|string|max:500', 'items.*.country' => 'required|string|max:100', 'items.*.image' => 'required|string|max:20000', 'items.*.description' => 'required|string|max:20000', 'items.*.benefits' => 'required|array|min:1|max:20', 'items.*.benefits.*' => 'required|string|max:1000'];
+            }
+            if ($block['type'] === 'medical_support') {
+                $rules['items'] = 'required|array|min:1|max:20';
+                $rules['items.*.title'] = 'required|string|max:500';
+                $rules['items.*.image'] = 'required|string|max:20000';
+            }
+            if ($block['type'] === 'consultation') {
+                $rules += ['contact_steps' => 'sometimes|array|max:10', 'contact_steps.*.title' => 'required|string|max:500', 'contact_steps.*.description' => 'required|string|max:2000', 'contact_location' => 'sometimes|string|max:500', 'preferred_country' => 'sometimes|string|max:100'];
+            }
             $validator = Validator::make($block['data'], $rules);
             if ($validator->fails()) {
                 throw ValidationException::withMessages(['content' => 'Section '.($index + 1).': '.$validator->errors()->first()]);

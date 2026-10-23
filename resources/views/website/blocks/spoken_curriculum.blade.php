@@ -1,0 +1,3 @@
+<section class="vs-section vs-curriculum"><div class="vo-container"><div class="vs-heading"><p class="vo-eyebrow">A COURSE WITH YOU AT ITS HEART</p><h2>{{ $data['heading'] }}</h2></div><div class="vs-curriculum-grid">
+    @foreach(['curriculum' => 'Curriculum Highlights', 'skills' => 'Skills covered'] as $key => $title)<article><span class="vs-icon"><x-home-icon :name="$key === 'curriculum' ? 'book' : 'chat'" /></span><h3>{{ $title }}</h3><ul>@foreach($data[$key] as $item)<li><x-home-icon name="shield" />{{ $item }}</li>@endforeach</ul></article>@endforeach
+</div><div class="vs-course-note"><span><strong>Duration:</strong> {{ $data['duration'] }}</span><p><strong>Ideal for:</strong> {{ $data['ideal_for'] }}</p></div></div></section>

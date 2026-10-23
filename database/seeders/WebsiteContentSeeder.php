@@ -73,6 +73,10 @@ class WebsiteContentSeeder extends Seeder
             }
         });
         SiteSetting::clearCache();
+        $this->call(CoachingPagesSeeder::class);
+        $this->call(CoachingVisualsSeeder::class);
+        $this->call(SpokenEnglishPageSeeder::class);
+        $this->call(MedicalPageSeeder::class);
     }
 
     private function writeMenu(NavigationMenu $menu, array $items, ?int $parent = null): void

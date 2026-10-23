@@ -2,6 +2,10 @@
 @import './home.css';
 @import './website.css';
 @import './country.css';
+@import './coaching.css';
+@import './coaching-refinements.css';
+@import './spoken-english.css';
+@import './medical.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

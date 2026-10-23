@@ -12,6 +12,10 @@ class ManagedWebsiteTest extends TestCase
     {
         $definition = require database_path('content/website.php');
         foreach ($definition['pages'] as $slug => $data) {
+            if (str_starts_with($slug, 'coaching/online')) {
+                $this->get('/'.$slug)->assertRedirect('https://coaching.vihaaneducation.com/');
+                continue;
+            }
             $this->get($slug === 'home' ? '/' : '/'.$slug)->assertOk();
             $this->assertDatabaseHas('pages', ['slug' => $slug, 'template' => 'managed']);
         }
@@ -113,7 +117,7 @@ class ManagedWebsiteTest extends TestCase
             'title' => $page->title, 'slug' => $page->slug, 'template' => 'managed', 'status' => 'published',
         ])->assertSessionHasNoErrors();
         $this->assertSame('coaching/online/ielts', $page->fresh()->slug);
-        $this->get('/coaching/online/ielts')->assertOk();
+        $this->get('/coaching/online/ielts')->assertRedirect('https://coaching.vihaaneducation.com/');
         $this->post(route('admin.pages.store'), [
             'title' => 'Duplicate programme', 'slug' => 'Coaching/Online/IELTS', 'template' => 'managed', 'status' => 'draft',
         ])->assertSessionHasErrors('slug');
