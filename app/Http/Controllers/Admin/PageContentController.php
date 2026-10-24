@@ -57,6 +57,17 @@ class PageContentController extends Controller
                 'reviews', 'country_reviews' => ['name', 'review'], 'faqs' => ['question', 'answer'], default => [],
             };
             foreach ($required as $field) $rules['items.*.'.$field] = 'required|string|max:20000';
+            if ($block['type'] === 'knowledge_document') {
+                foreach (['title', 'label', 'code', 'image', 'image_alt', 'button_text', 'button_url', 'sample_heading', 'sample_note'] as $field) $rules[$field] = 'required|string|max:20000';
+                $rules['paragraphs'] = 'required|array|min:1|max:20';
+                $rules['sample_lines'] = 'required|array|min:1|max:50';
+                $rules['sample_lines.*'] = 'required|string|max:20000';
+            }
+            if ($block['type'] === 'knowledge_stats') {
+                $rules['heading'] = 'required|string|max:20000';
+                $rules['items'] = 'required|array|min:1|max:12';
+                foreach (['number', 'label', 'image'] as $field) $rules['items.*.'.$field] = 'required|string|max:2000';
+            }
             if ($block['type'] === 'service_hero') {
                 foreach (['label', 'heading', 'description', 'image', 'image_alt', 'button_text', 'button_url'] as $field) {
                     $rules[$field] = 'required|string|max:20000';

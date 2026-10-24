@@ -7,7 +7,7 @@
             ['title' => 'Plan your next step', 'description' => 'Prepare for the next stage of your study abroad journey.'],
         ],
     ], $data)])
-@elseif(collect($page->content_json['blocks'] ?? [])->whereIn('type', ['coaching_detail', 'spoken_hero', 'medical_hero'])->isNotEmpty())
+@elseif(collect($page->content_json['blocks'] ?? [])->whereIn('type', ['coaching_detail', 'spoken_hero', 'medical_hero', 'knowledge_document'])->isNotEmpty())
     @include('website.blocks.coaching_consultation')
 @else
 <section class="vo-section vo-consultation"><div class="vo-container vo-consultation-grid">

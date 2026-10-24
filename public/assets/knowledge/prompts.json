@@ -1,0 +1,23 @@
+{
+  "generator": "Built-in image_gen",
+  "images": {
+    "moi-certificate.webp": {
+      "prompt": "Photorealistic editorial education photograph, square 1:1 composition for a Medium of Instruction certificate guidance webpage. Close medium view of a university administrator's hands reviewing a clean academic certificate folder with an Indian university-age adult student at a bright modern registrar office desk. Cream paper, fountain pen, laptop softly blurred, warm natural window light, subtle deep teal and ivory palette, elegant professional optimistic mood, realistic paper texture and natural hands. Keep paper lettering softly out of focus and unreadable; no invented official seal, no logo, no watermark, no text overlay. Center main action with safe crop margins.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    },
+    "lor-recommendation.webp": {
+      "prompt": "Photorealistic editorial education photograph, square 1:1 composition for a Letter of Recommendation guidance webpage. A thoughtful Indian female university professor in her forties and a young adult Indian male student seated side by side in an airy library office, discussing the student's academic work as the professor holds a paper folder and pen, bookshelves and plants softly blurred, candid warm professional expressions, soft daylight, understated teal and neutral colors, premium natural education campaign photography. Any document text unreadable; no logos, no watermark, no text overlay. Center subjects with safe crop margins.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    },
+    "sop-writing.webp": {
+      "prompt": "Photorealistic editorial education photograph, square 1:1 composition for a Statement of Purpose guidance webpage. A focused Indian university-age adult woman in a muted teal sweater at a beautiful sunlit study desk, writing her personal study goals in a notebook beside an open laptop, bookshelf and potted plant in softly blurred background, warm natural lighting, hopeful thoughtful mood, ivory and natural wood with teal accents, premium candid education photography with realistic textures and hands. Laptop and notebook text unreadable; no logos, no watermark, no text overlay. Center subject and writing action with safe crop margins.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    }
+  }
+}

@@ -157,5 +157,8 @@ return ['pages' => $pages, 'menu' => [
     ['title' => 'Coaching', 'url' => '/coaching', 'children' => $coachingMenu],
     ['title' => 'Medical', 'url' => '/study-mbbs-abroad', 'children' => [['title' => 'Study MBBS Abroad', 'url' => '/study-mbbs-abroad']]],
     ['title' => 'Services', 'url' => '/services', 'children' => array_map(fn ($c) => ['title' => $c['title'], 'url' => $c['url']], $serviceCards)],
-    ['title' => 'Knowledge Center', 'url' => '/knowledge-center', 'children' => array_map(fn ($c) => ['title' => $c['title'], 'url' => $c['url']], $knowledgeCards)],
+    ['title' => 'Knowledge Center', 'url' => '/knowledge-center', 'children' => [
+        ['title' => 'Blogs', 'url' => '/blogs'], ['title' => 'MOI – Sample', 'url' => '/moi-sample'],
+        ['title' => 'LOR – Sample', 'url' => '/lor-sample'], ['title' => 'SOP – Sample', 'url' => '/sop-sample'],
+    ]],
 ]];
