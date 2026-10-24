@@ -1,4 +1,6 @@
-@if(str_starts_with($page->slug, 'services/'))
+@if($page->slug === 'home')
+    @include('website.blocks.coaching_consultation')
+@elseif(str_starts_with($page->slug, 'services/'))
     @include('website.blocks.coaching_consultation', ['data' => array_replace([
         'contact_location' => 'Study abroad guidance at our Gandhinagar centre',
         'contact_steps' => [
