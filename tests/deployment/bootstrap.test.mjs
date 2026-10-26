@@ -32,8 +32,9 @@ const run = (label, args, expected = 0) => {
 };
 
 try {
-    const clone = spawnSync('git', ['clone', '--no-hardlinks', source, checkout], { encoding: 'utf8', windowsHide: true });
+    const clone = spawnSync('git', ['-c', 'core.longpaths=true', 'clone', '--no-hardlinks', source, checkout], { encoding: 'utf8', windowsHide: true });
     assert.equal(clone.status, 0, clone.stderr);
+    git(['config', 'core.longpaths', 'true']);
     for (const absent of ['.env', 'vendor', 'node_modules', 'public/hot']) assert.ok(!fs.existsSync(path.join(checkout, absent)), `${absent} must not be supplied by a local ignored file`);
     assert.ok(git(['ls-files', 'public/build']).includes('public/build/manifest.json'));
     run('Clean checkout includes the complete committed frontend build', ['deployment/check.php', 'assets']);

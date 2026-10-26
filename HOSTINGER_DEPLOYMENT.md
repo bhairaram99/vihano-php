@@ -174,6 +174,17 @@ Create the hPanel database/user and grant appropriate privileges. When moving th
 
 Deployment never seeds/resets databases. In particular, CmsSeeder is not a routine production upgrade: it can replace existing accounts/content. For a genuinely empty installation, review and explicitly run initial migrations/seeding as a separate setup decision, then replace initial account passwords before public access. A migration-only first run may create tables and then stop because homepage/administrator data is missing; initialize/import that data and rerun. Do not use migrate:fresh, db:wipe, or --seed as deployment shortcuts.
 
+If you deliberately choose the repository's initial content for a **new, verified empty database** instead of importing the existing site, after Composer installation/environment validation/package discovery have completed:
+
+```bash
+# First installation ONLY, after reviewing the migrations/seeders and backup:
+php artisan migrate --force --no-interaction
+php artisan db:seed --class=DatabaseSeeder --force --no-interaction
+# Keep the site private, replace the seeded account passwords, then rerun deploy.sh.
+```
+
+Do not run this initialization against an existing CMS database. An existing site's database import is the preferred migration path because it preserves edited content, settings, accounts, and revisions.
+
 The script creates required Laravel directories and tests CLI PHP's write access. CLI and web PHP both need appropriate access to storage and bootstrap/cache. On same-user shared hosting, owner write access normally suffices. If different users share a group, configure group ownership/write access. Review these examples against account ownership:
 
 ```bash
