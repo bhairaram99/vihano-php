@@ -90,7 +90,7 @@ The database seeder provisions initial administrator accounts with distinct role
 - PHP 8.2 or higher (with `pdo_mysql`, `curl`, `mbstring`, `openssl`, `xml`)
 - Composer 2.x
 - MySQL 8.0+ or MariaDB 10.4+
-- Node.js 18+ & NPM
+- Node.js 20.19+ or 22.12+ & npm (build machine only)
 
 ### Setup Steps
 
@@ -140,6 +140,8 @@ The database seeder provisions initial administrator accounts with distinct role
 ---
 
 ## 5. Automated Testing & Verification
+
+For production deployment, use [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md) and `bash deploy.sh`. Build `public/build` locally and commit it with frontend changes; the Hostinger server does not need Node/npm. Never run the local `migrate:fresh --seed` setup instructions against a production database.
 
 The application includes an extensive suite of automated tests verifying page rendering, role authorization, CSRF protection, malicious SVG/file upload blocks, XSS escaping, sitemap generation, and SEO diagnostics:
 

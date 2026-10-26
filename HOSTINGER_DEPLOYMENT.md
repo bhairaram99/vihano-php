@@ -1,229 +1,251 @@
-# Production Deployment Guide: Hostinger PHP Hosting
+# Hostinger deployment — vihano-php
 
-This document provides step-by-step instructions for deploying the **Vihaan Overseas** Laravel CMS application to **Hostinger PHP Web Hosting** (Shared Hosting, Cloud Hosting, or VPS with LiteSpeed/Apache).
+Target: `https://yellow-cod-219708.hostingersite.com`, CloudLinux 8, PHP 8.3.36, Composer 2.9.8, Git 2.43.7. Node/npm are **not required on the server**. The repository's deployment branch is currently **`new`**, not `main`. Change `DEPLOY_BRANCH` explicitly if your release branch changes.
 
----
+## 1. Configure the document root before enabling the site
 
-## 1. Golden Rule of Laravel on Shared Hosting
+The supplied checkout is `~/domains/yellow-cod-219708.hostingersite.com/public_html/vihano-php`. Its intended document root is **`public/` inside that checkout**. Laravel must never be served from its project root.
 
-> **CRITICAL SECURITY REQUIREMENT**:  
-> **NEVER upload the entire Laravel project folder directly into `public_html`!**  
-> Exposing files like `.env`, `composer.json`, `storage/logs/laravel.log`, or the `.git` directory allows attackers to download your database credentials and secret keys. Only the contents of Laravel's `public/` directory should be accessible via web browsers.
+### A. If Hostinger support confirms a custom document root is available
 
----
+Configure the domain's document root to the absolute path returned by:
 
-## 2. Recommended Directory Architecture
-
-On Hostinger hPanel File Manager or via SSH (`/home/uXXXXXXX/`):
-
-```
-/home/uXXXXXXX/
-├── vihaan_app/                 <-- ALL Laravel files (app, bootstrap, config, database, routes, etc.)
-│   ├── .env                    <-- Production environment file (PROTECTED OUTSIDE WEB ROOT)
-│   ├── artisan
-│   ├── composer.json
-│   ├── storage/
-│   └── ...
-└── public_html/                <-- ONLY the contents of Laravel's public/ folder
-    ├── index.php               <-- Modified to point to ../vihaan_app/
-    ├── .htaccess               <-- LiteSpeed / Apache rewrite rules
-    ├── assets/                 <-- Images, logos, country banners
-    ├── build/                  <-- Vite compiled CSS and JS
-    ├── robots.txt
-    └── storage/                <-- Symlink to ../vihaan_app/storage/app/public/
-```
-
----
-
-## 3. Step-by-Step Deployment Instructions
-
-### Step 1: Prepare Assets Locally Before Upload
-On your local development machine:
-1. Ensure dependencies are optimized and assets compiled:
-   ```bash
-   composer install --optimize-autoloader --no-dev
-   npm run build
-   ```
-2. Compress the project files into a `.zip` archive (e.g., `vihaan_app.zip`), **excluding**:
-   - `node_modules/`
-   - `.git/`
-   - `tests/`
-   - Local `.env` file (you will create a fresh one on Hostinger)
-
----
-
-### Step 2: Upload Files via Hostinger File Manager
-1. Log in to **Hostinger hPanel** → **Websites** → **Dashboard** → **File Manager**.
-2. Navigate to your root directory (`/home/uXXXXXXX/`, which is one level above `public_html`).
-3. Create a new directory named `vihaan_app`.
-4. Upload `vihaan_app.zip` into `/home/uXXXXXXX/vihaan_app/` and extract it.
-5. Move all contents inside `/home/uXXXXXXX/vihaan_app/public/` directly into `/home/uXXXXXXX/public_html/`.
-6. Once copied, you may delete the now-empty `/home/uXXXXXXX/vihaan_app/public/` folder.
-
----
-
-### Step 3: Configure `public_html/index.php`
-Open `/home/uXXXXXXX/public_html/index.php` in the Hostinger code editor and update the paths to point to `vihaan_app`:
-
-```php
-<?php
-
-use Illuminate\Http\Request;
-
-define('LARAVEL_START', microtime(true));
-
-// Determine if the application is in maintenance mode...
-if (file_exists($maintenance = __DIR__.'/../vihaan_app/storage/framework/maintenance.php')) {
-    require $maintenance;
-}
-
-// Register the Composer autoloader...
-require __DIR__.'/../vihaan_app/vendor/autoload.php';
-
-// Bootstrap Laravel and handle the request...
-(require_once __DIR__.'/../vihaan_app/bootstrap/app.php')
-    ->handleRequest(Request::capture());
-```
-
----
-
-### Step 4: Configure `public_html/.htaccess`
-Ensure your `/home/uXXXXXXX/public_html/.htaccess` contains the following optimized rewrite directives for LiteSpeed/Apache:
-
-```apache
-<IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
-
-    RewriteEngine On
-
-    # Force HTTPS
-    RewriteCond %{HTTPS} off
-    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-    # Handle Authorization Header
-    RewriteCond %{HTTP:Authorization} .
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
-
-    # Send Requests To Front Controller...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
-</IfModule>
-
-# Block access to sensitive backup or config files
-<FilesMatch "(^\.env|\.git|composer\.(json|lock)|package\.(json|lock)|\.sql|\.log)$">
-    Order allow,deny
-    Deny from all
-</FilesMatch>
-```
-
----
-
-### Step 5: Database Setup & Migration
-
-1. In **Hostinger hPanel**, go to **Databases** → **Management** → **Create MySQL Database & User**.
-   - Note the **Database Name**, **Username**, and **Password**.
-2. Open `/home/uXXXXXXX/vihaan_app/.env` and update the database section:
-   ```env
-   APP_NAME="Vihaan Overseas"
-   APP_ENV=production
-   APP_KEY=base64:YOUR_GENERATED_APP_KEY
-   APP_DEBUG=false
-   APP_URL=https://yourdomain.com
-
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=uXXXXXXX_vihaan
-   DB_USERNAME=uXXXXXXX_vihaanuser
-   DB_PASSWORD=YourStrongDatabasePassword123!
-   
-   SESSION_DRIVER=database
-   SESSION_SECURE_COOKIE=true
-   CACHE_STORE=file
-   FILESYSTEM_DISK=public
-   ```
-3. To run migrations and seed data:
-   - **Option A (If SSH terminal is available)**:
-     ```bash
-     cd ~/vihaan_app
-     php artisan migrate --force
-     php artisan db:seed --class=CmsSeeder --force
-     ```
-   - **Option B (If SSH is NOT available — via phpMyAdmin)**:
-     Export your local database `vihaanoverseas_db` to a `.sql` file using mysqldump or phpMyAdmin, open **phpMyAdmin** in Hostinger, select your database, and click **Import**.
-
----
-
-### Step 6: Storage Link Workaround (When `exec()` is Disabled)
-
-On shared hosting, Hostinger often disables `exec()` and shell access, preventing `php artisan storage:link`.
-
-#### Alternative Solution: Create a one-time setup script
-1. Create a file `/home/uXXXXXXX/public_html/setup-storage.php`:
-   ```php
-   <?php
-   $target = __DIR__ . '/../vihaan_app/storage/app/public';
-   $shortcut = __DIR__ . '/storage';
-
-   if (file_exists($shortcut)) {
-       echo "Storage directory/link already exists.";
-   } else {
-       if (symlink($target, $shortcut)) {
-           echo "Success! Storage symlink created successfully.";
-       } else {
-           echo "Symlink failed. Creating copy fallback.";
-       }
-   }
-   ```
-2. Visit `https://yourdomain.com/setup-storage.php` in your browser once.
-3. **IMMEDIATELY DELETE** `/home/uXXXXXXX/public_html/setup-storage.php` after it reports success.
-
----
-
-### Step 7: Optimization & Cache Commands
-If SSH terminal access is enabled in Hostinger hPanel:
 ```bash
-cd ~/vihaan_app
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+cd ~/domains/yellow-cod-219708.hostingersite.com/public_html/vihano-php/public
+pwd -P
 ```
 
-If you ever make updates to `.env` or route files, clear them with:
+Retain the Git versions of `public/index.php` and `public/.htaccess`. APP_URL must be the HTTPS domain without `/vihano-php` or `/public`. Set the web PHP version and CLI PHP version to compatible versions. Activate SSL and HTTPS redirection in hPanel.
+
+Do not assume hPanel provides this setting: [Hostinger documents that Web/Cloud hosting home directories cannot generally be changed](https://www.hostinger.com/support/1583494-what-is-the-path-to-your-website-s-root-home-directory-and-how-to-change-it-in-hostinger/). For the stated shared-hosting plan, use option B unless support confirms otherwise.
+
+### B. Fixed public_html: keep the application outside the web root
+
+Use this layout instead:
+
+```text
+~/domains/yellow-cod-219708.hostingersite.com/
+├── vihano-php/                 # Git checkout, .env, vendor, storage, public
+└── public_html/                # Public files ONLY; actual fixed document root
+```
+
+Back up the existing domain files/database and put an existing live site in maintenance mode before changing its layout. Move the checkout **once**, after verifying the paths and confirming the destination does not exist:
+
 ```bash
-php artisan optimize:clear
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+cd ~/domains/yellow-cod-219708.hostingersite.com
+test -d public_html/vihano-php && test ! -e vihano-php
+# Only if those checks succeeded and your backup is verified:
+mv public_html/vihano-php vihano-php
+cd vihano-php
 ```
 
----
+Use a dedicated public_html containing no private application code, `.env`, `.git`, old installation, backups, or SQL dumps. Back up and remove Hostinger placeholder `index.html` / `default.php` files if present. The script does not delete unrelated files for you.
 
-## 4. Production Security & Verification Checklist
+Authorize this specific public_html by creating a marker containing the checkout's absolute path:
 
-- [x] `APP_ENV=production` and `APP_DEBUG=false` in `.env`.
-- [x] Application code located outside `public_html`.
-- [x] `.env` is never accessible via direct browser URL (returns 403 Forbidden).
-- [x] SSL certificate activated in Hostinger hPanel and HTTP redirects to HTTPS.
-- [x] Initial passwords for `admin@vihaanoverseas.com`, `editor@vihaanoverseas.com`, and `seo@vihaanoverseas.com` changed from the admin panel.
-- [x] Test lead form at `/contact-us` to ensure emails arrive and captcha validates.
-- [x] Confirm `/sitemap.xml` and `/robots.txt` respond with valid XML and text directives.
+```bash
+printf '%s\n' "$(pwd -P)" > ../public_html/.vihaan-public-root
+```
 
----
+Set `DEPLOY_PUBLIC_DIR` on **every** deployment (commands below). The script copies only the application's public files, generates a front controller referencing the private application and calling `usePublicPath(__DIR__)`, and verifies the external storage link. It preserves unrelated files and older hashed assets. The marker is denied by the generated `.htaccess`. Existing symlink/file conflicts require manual resolution.
 
-## 5. Rollback & Backup Procedures
+This mode needs no public_html replacement symlink, rsync, root access, Node, or PHP subprocess functions. Hostinger must still allow directory access and serving `public_html/storage` through a symlink. If LiteSpeed/account isolation blocks it, request support or review an alternative media-storage configuration; no copy fallback silently leaves new uploads invisible.
 
-1. **Database Backups**:
-   - Hostinger provides automatic daily/weekly backups under **hPanel → Backups**.
-   - You can also export a manual backup anytime in **phpMyAdmin → Export**.
-2. **File Rollbacks**:
-   - Keep a timestamped copy of `/home/uXXXXXXX/vihaan_app` before uploading new versions.
-   - If an issue occurs, switch the folder back or restore from the Hostinger File Manager backup snapshot.
+After either layout, check that `/.env`, `/.git/config`, `/composer.json`, and `/storage/logs/laravel.log` do not expose application files. Test the homepage, admin login, media, forms, and `/up`. `/up` checks bootstrap, not the entire database/application.
+
+## 2. Build and commit frontend assets locally
+
+Use Node **20.19+ or 22.12+** (Node 22/24 recommended), npm, and the committed lock file. Install PHP dependencies locally because Tailwind scans Laravel pagination templates in vendor.
+
+```bash
+composer install
+npm ci
+npm run build
+php deployment/check.php assets
+git add public/build package.json package-lock.json resources vite.config.js
+git diff --cached --stat
+git commit -m "Build production frontend assets"
+git push origin new
+```
+
+On Windows use `npm.cmd` if PowerShell blocks `npm.ps1`. Vite's existing entry points are `resources/css/app.css` and `resources/js/app.js`; Blade layouts already reference them with `@vite`. Commit `public/build/manifest.json` and **all referenced hashed files**. `.gitignore` excludes public/hot, not public/build. Never commit .env, vendor, node_modules, storage uploads, or Laravel bootstrap caches.
+
+Rebuild after changing Blade/CSS/JavaScript or build dependencies. This deployment checks build completeness; it does not establish whether someone remembered to rebuild after every source edit. Compiled Blade caches are excluded from Tailwind inputs so a clean build does not depend on stale local views.
+
+Verify a release from a clean checkout without copying ignored files:
+
+```bash
+git clone --branch new YOUR_REPOSITORY_URL /tmp/vihaan-release-check
+cd /tmp/vihaan-release-check
+git ls-files public/build
+php deployment/check.php assets
+# Optional reproducible-build check on a PHP/Node build machine:
+composer install
+npm ci
+npm run build
+git diff --exit-code -- public/build
+```
+
+No Node command runs on Hostinger. Missing/empty build files, malformed manifest entries/imports, or a public/hot development marker stop deployment.
+
+## 3. Configure production .env once
+
+Never deploy the local .env with its local URL, root DB account, and debug enabled. Preserve an existing valid production .env and its key. For a **new installation with no .env**:
+
+```bash
+test ! -e .env && cp deployment/hostinger.env.example .env
+chmod 600 .env
+```
+
+Edit the file through SSH/hPanel. Required configuration includes:
+
+```dotenv
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://yellow-cod-219708.hostingersite.com
+APP_KEY=base64:YOUR_EXISTING_PRODUCTION_KEY
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=YOUR_HPANEL_DATABASE_NAME
+DB_USERNAME=YOUR_HPANEL_DATABASE_USER
+DB_PASSWORD="YOUR_REAL_DATABASE_PASSWORD"
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=true
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+FILESYSTEM_DISK=public
+```
+
+Use the actual host and full database/account names shown in hPanel; do not assume 127.0.0.1 if another host is listed. Quote passwords following dotenv syntax. The script never sources .env as shell code, prints credentials, changes credentials, or generates a key.
+
+For a **brand-new installation only**, generate a key without vendor installed:
+
+```bash
+php -r 'echo "base64:".base64_encode(random_bytes(32)).PHP_EOL;'
+```
+
+Save it as APP_KEY once. Preserve the original key when restoring an existing installation/encrypted data. Never run key:generate on each deployment.
+
+The template's mailer is `log`; it does not send email. Configure and test your actual SMTP account if needed. This project's SMTP configuration uses `MAIL_SCHEME` (`smtps` for implicit TLS, or the account's appropriate SMTP configuration), not the old MAIL_ENCRYPTION setting. Sync queues avoid assuming a persistent worker is available. Other cache/session/queue drivers need their own services/tables and operational setup.
+
+Deployment rejects local/debug settings, placeholder/empty credentials, invalid keys, the local root DB user, insecure cookies, and custom DB_URL/bootstrap-cache overrides that invalidate its checks. Effective process-level environment overrides are validated too.
+
+## 4. Composer and proc_open
+
+The locked framework is Laravel **12.70.0**. Its PHP `ComposerScripts::postAutoloadDump` callback clears configuration/services/packages caches; that implementation itself does not spawn a subprocess. The next root hook, `@php artisan package:discover --ansi`, asks **Composer to start another PHP process**. That dispatch needs process support. A failure printed beside the callback name does not establish that the PHP callback itself requires proc_open; inspect the full stack when diagnosing the server error.
+
+Deployment deliberately uses Composer's supported switches:
+
+```bash
+composer install --no-dev --prefer-dist --optimize-autoloader \
+  --no-scripts --no-plugins --no-interaction --no-progress --no-ansi
+composer --no-plugins check-platform-reqs --no-dev --no-interaction --no-ansi
+```
+
+It then **explicitly completes** the currently required Laravel operations:
+
+1. Validate dotenv configuration and the existing key.
+2. Remove the same three obsolete bootstrap files cleared by the locked Laravel callback, checking for removal errors.
+3. Run package:discover directly using PHP from Bash, so PHP need not spawn another PHP process.
+4. Boot Laravel, connect to the database, validate schema/CMS data, and check each cache command's exit code independently.
+
+The root install hook contract and production package list are checked first. A new install hook, production Composer plugin, or package lacking a ZIP distribution requires review and cannot be silently skipped. Local composer.json scripts remain intact.
+
+This does not make arbitrary Composer operations work without proc_open. Dist extraction needs **PHP zip/ZipArchive** when external unzip is unavailable. Source/VCS downloads, new plugins/hooks, or Composer internals may still need processes. A Composer/platform/bootstrap failure aborts deployment even if some package directories were extracted. Do not use --ignore-platform-reqs, composer update, or a populated vendor folder as a substitute for completing the checks.
+
+Preferred hosting fix, when supported: [Hostinger's disabled-functions guide](https://www.hostinger.com/support/3212034-how-to-enable-disabled-php-functions-in-hostinger/) describes removing proc_open from disableFunctions. Confirm the **SSH CLI** configuration as well as web PHP:
+
+```bash
+php -v
+php --ini
+php -r 'echo "proc_open=".(function_exists("proc_open") ? "available" : "disabled").PHP_EOL;'
+php -m
+composer --version
+```
+
+If the restriction cannot be changed and Composer still fails in restricted mode, stop and contact support. The supported alternative is a separately built/tested production vendor artifact from a matching PHP 8.3 Linux environment, followed by platform checks on Hostinger. This script does not manufacture/upload that artifact, edit vendor, or treat a failed install as success.
+
+Set PHP_BIN to a verified absolute CLI PHP path if `php` resolves incorrectly. COMPOSER_PHAR can name a Composer PHAR to run under that same PHP; otherwise COMPOSER_BIN defaults to composer and must already use the intended PHP. Actual Hostinger binary paths are not guessed.
+
+## 5. Database, storage, and permissions
+
+Create the hPanel database/user and grant appropriate privileges. When moving this site, import the **approved CMS database backup** through phpMyAdmin and transfer existing uploaded media to storage/app/public. Git contains neither CMS database records nor uploaded media.
+
+Deployment never seeds/resets databases. In particular, CmsSeeder is not a routine production upgrade: it can replace existing accounts/content. For a genuinely empty installation, review and explicitly run initial migrations/seeding as a separate setup decision, then replace initial account passwords before public access. A migration-only first run may create tables and then stop because homepage/administrator data is missing; initialize/import that data and rerun. Do not use migrate:fresh, db:wipe, or --seed as deployment shortcuts.
+
+The script creates required Laravel directories and tests CLI PHP's write access. CLI and web PHP both need appropriate access to storage and bootstrap/cache. On same-user shared hosting, owner write access normally suffices. If different users share a group, configure group ownership/write access. Review these examples against account ownership:
+
+```bash
+chmod -R u+rwX storage bootstrap/cache
+# Only for an appropriate shared group when web PHP needs group write access:
+chmod -R g+rwX storage bootstrap/cache
+```
+
+Do not use chmod 777 or make the entire application writable. Ask support about incorrect log/cache ownership, quota, or disk space. A CLI write test cannot prove that a differently configured web PHP user has access.
+
+Storage links are checked against their resolved target. Missing links are created using SSH's ln command, independent of PHP proc_open/exec/symlink functions. Existing directories, broken links, or different targets are reported without deletion.
+
+## 6. Run deployment
+
+Push the committed release first. For layout A:
+
+```bash
+cd ~/domains/yellow-cod-219708.hostingersite.com/public_html/vihano-php
+bash deploy.sh
+```
+
+For fixed-document-root layout B:
+
+```bash
+cd ~/domains/yellow-cod-219708.hostingersite.com/vihano-php
+DEPLOY_PUBLIC_DIR="$HOME/domains/yellow-cod-219708.hostingersite.com/public_html" bash deploy.sh
+```
+
+If deploy.sh is not on the server yet, first run `git pull --ff-only origin new`. Later releases are pulled by the script. The checkout must already be on new, with configured origin and no local/untracked changes. DEPLOY_BRANCH and DEPLOY_REMOTE override defaults. Configure non-interactive Git authentication/deploy keys before deploying.
+
+Migrations are **off by default**. Pending migrations stop validation instead of declaring the old schema current. Review changes and verify a restorable database backup before explicitly opting in for one deployment:
+
+```bash
+DEPLOY_RUN_MIGRATIONS=1 DEPLOY_BACKUP_CONFIRMED=1 bash deploy.sh
+# For layout B also include DEPLOY_PUBLIC_DIR in the same command.
+```
+
+Only pending migrations run, with migrate --force. This flag cannot prove a backup exists; verify its restore procedure yourself. No automatic rollback is safe after arbitrary schema changes. A later deployment failure does not undo already-applied migrations.
+
+This is an **in-place** Git deployment, not an atomic release switch. For a live site, use maintenance mode across it and leave the site down on failure. Once vendor/configuration are functional:
+
+```bash
+php artisan down && bash deploy.sh && php artisan up
+# Include DEPLOY_PUBLIC_DIR before bash for layout B.
+```
+
+The script preserves maintenance state and never brings a failed deployment online. It individually clears/rebuilds config, event, route, and view caches without flushing all application cache keys or destroying sessions. Success means all CLI checks passed; verify live HTTP/file isolation after bringing the site up.
+
+## 7. Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Composer proc_open error | Verify CLI PHP/disabled functions and ZipArchive. Use restricted install and require every later stage to pass. If Composer still needs processes, request hosting support; do not ignore its status. |
+| Missing Vite manifest / styling | Build locally, commit all public/build files, push/pull the branch. git ls-files public/build must list the manifest and assets. Stop/remove any production public/hot marker. Layout B needs public publishing on every release. |
+| HTTP 500 | Inspect the newest storage/logs file and hPanel error log privately. Check web PHP/extensions, dotenv syntax/key, document root, vendor/autoload.php, permissions, and migrations. Keep APP_DEBUG=false publicly. Never expose phpinfo/Artisan/setup endpoints. |
+| DB failure / missing table | Check full hPanel names, host/port/password, grants, imports, and pending migrations. Database sessions/cache/queues require their tables. |
+| Stale configuration | Rerun deployment to rebuild caches. For recovery, use php artisan config:clear after resolving provider/dependency problems. Do not copy bootstrap caches between machines. |
+| Wrong branch / local edits / divergence | Review git status and branch/upstream. Preserve intentional changes manually. No automatic reset/clean/stash/merge is performed. |
+| Stale deployment lock | Confirm no deployment is running, then remove the empty .git/vihaan-deploy.lock directory with rmdir. Never remove an active lock. |
+| Storage conflict / permissions | Preserve uploads. Resolve the reported link/path/owner, check free space, and ask support about web-user/symlink restrictions. |
+
+## 8. Tests and account-specific limits
+
+```bash
+php artisan test
+node tests/deployment/deploy.test.mjs
+bash -n deploy.sh
+php deployment/check.php assets
+```
+
+The shell harness uses temporary Git repositories and command doubles to test deployment control flow; it is not a Hostinger emulator. PHP tests exercise actual environment/build/publishing guards. See deployment/VALIDATION.md for the clean-checkout Composer/bootstrap experiments and their platform limits.
+
+Live Hostinger SSH, hPanel document-root/function changes, LiteSpeed rewrites, remote credentials, backup restore, web-user permissions, symlink serving, and outbound email require verification on the hosting account. No remote server access is assumed.
+
+References: [Laravel deployment](https://laravel.com/docs/12.x/deployment), [Laravel Vite](https://laravel.com/docs/12.x/vite), [Composer scripts](https://getcomposer.org/doc/articles/scripts.md), [Composer install/platform commands](https://getcomposer.org/doc/03-cli.md), [locked Laravel Composer callback](https://github.com/laravel/framework/blob/4a4554f4d81f4095c8ff1911ec8a58144b0ed71b/src/Illuminate/Foundation/ComposerScripts.php).

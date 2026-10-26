@@ -13,9 +13,10 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# Production Vite assets are built locally and shipped through Git.
 /public/hot
 /public/storage
+/tmp/
 /storage/*.key
 /storage/pail
 /vendor
