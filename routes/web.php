@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
 Route::get('/captcha/refresh', [CaptchaController::class, 'refresh'])->name('captcha.refresh');
+Route::get('/search', [PageController::class, 'search'])->name('website.search');
 Route::post('/inquiries', [InquiryController::class, 'store'])->name('inquiries.store');
 
 /*
@@ -52,6 +53,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 
     // Pages & Builder (Super Admin, Admin, Editor)
     Route::middleware(['role:super_admin,admin,editor'])->group(function () {
+        Route::get('/pages/{page}/content', [\App\Http\Controllers\Admin\PageContentController::class, 'edit'])->name('pages.content.edit');
+        Route::put('/pages/{page}/content', [\App\Http\Controllers\Admin\PageContentController::class, 'update'])->name('pages.content.update');
         Route::get('/pages', [AdminPageController::class, 'index'])->name('pages.index');
         Route::get('/pages/create', [AdminPageController::class, 'create'])->name('pages.create');
         Route::post('/pages', [AdminPageController::class, 'store'])->name('pages.store');
@@ -131,4 +134,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 |--------------------------------------------------------------------------
 */
 Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/coaching/online/{course?}', fn () => redirect()->away('https://coaching.vihaaneducation.com/'));
+Route::redirect('/coaching/ielts', '/coaching/offline/ielts');
+Route::redirect('/coaching/pte-classes', '/coaching/offline/pte');
+Route::redirect('/coaching/spoken-english', '/coaching/offline/spoken-english');
 Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '.*')->name('page.show');

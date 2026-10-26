@@ -1,0 +1,233 @@
+/* Destination guides share the homepage's Manrope / DM Sans type and brand tokens. */
+.vo-country { --country-cyan: #1499b8; --country-pale: #f2f6f6; }
+.vo-country .vo-country-section { padding-block: 78px; }
+.vo-country h2 { font-size: clamp(29px, 3vw, 40px); letter-spacing: -1.25px; line-height: 1.25; }
+.vo-country .vo-eyebrow { font-size: 11.5px; letter-spacing: 1.7px; margin-bottom: 15px; }
+.vo-country-breadcrumb { background: #e6eff2; padding-block: 13px; color: #52717d; font-size: 12px; }
+.vo-country-breadcrumb > div { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; }
+.vo-country-breadcrumb a:hover { color: var(--vo-coral); }
+.vo-country-breadcrumb [aria-current] { color: var(--vo-ink); font-weight: 650; }
+.vo-country-hero { overflow: hidden; background: repeating-linear-gradient(135deg, transparent 0 119px, #fff9 120px 121px, transparent 122px 242px), repeating-linear-gradient(45deg, #f1f2f2 0 120px, #f6f7f7 121px 242px); }
+.vo-country-hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 25px; align-items: end; min-height: 450px; }
+.vo-country-hero-copy { align-self: center; padding-block: 55px 45px; position: relative; z-index: 1; }
+.vo-country-hero .vo-eyebrow { display: inline-block; color: #12748e; background: #d9edf1; padding: 6px 10px; border-left: 2px solid var(--country-cyan); letter-spacing: .3px; font-size: 13px; font-weight: 650; }
+.vo-home .vo-country-hero h1 { color: var(--vo-ink); font-size: clamp(36px, 3.7vw, 50px); line-height: 1.17; letter-spacing: -1.8px; }
+.vo-country-hero-description { font-size: 16px; line-height: 1.7; color: var(--vo-muted); max-width: 425px; margin: 22px 0 26px; }
+.vo-country .vo-button { border-radius: 28px 28px 28px 4px; }
+.vo-country-hero-art { align-self: end; padding-top: 35px; }
+.vo-country-hero-art img { width: 100%; height: auto; }
+.vo-country-hero-links { display: flex; gap: 13px; flex-wrap: wrap; align-items: center; font-size: 12px; font-weight: 550; color: #526b74; margin-top: 22px; }
+.vo-country-hero-links a:hover { color: var(--vo-coral); }
+.vo-country-intro { padding-block: 59px 65px; background: var(--vo-dark); color: #dbe8ed; }
+.vo-country-intro h2 { color: #43c6e1; max-width: 1050px; }
+.vo-country-intro > div > p:not(.vo-eyebrow) { max-width: 1050px; font-size: 15.5px; margin-top: 19px; line-height: 1.85; }
+.vo-country .vo-country-intro .vo-eyebrow { color: white; letter-spacing: .3px; font-size: 13px; }
+.vo-country-facts-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: 74px; align-items: center; }
+.vo-country-facts-art { position: relative; background: #f0f6f6; border-radius: 28px 28px 28px 4px; padding: 22px 24px 80px; }
+.vo-country-facts-art > img { width: 100%; max-height: 390px; object-fit: contain; }
+.vo-country-facts-caption { display: flex; align-items: center; gap: 15px; position: absolute; bottom: 0; left: 0; right: 35px; padding: 19px 25px; color: white; background: var(--vo-teal); border-radius: 0 16px 0 0; font-size: 14px; line-height: 1.55; }
+.vo-country-facts-caption svg { width: 35px; height: 35px; color: #6ad5e4; }
+.vo-country-facts { display: grid; gap: 10px; margin: 25px 0 0; padding: 0; list-style: none; }
+.vo-country-facts li { display: flex; align-items: center; gap: 15px; padding: 15px 19px; border-radius: 7px; background: var(--vo-coral); color: #fff; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.vo-country-facts li:nth-child(2) { background: #df661c; }
+.vo-country-facts li:nth-child(3) { background: #008b83; }
+.vo-country-facts li:nth-child(4) { background: #1388a4; }
+.vo-country-facts li:nth-child(5) { background: var(--vo-dark); }
+.vo-country-fact-icon { display: flex; align-items: center; justify-content: center; width: 35px; flex-shrink: 0; }
+.vo-country-fact-icon svg { width: 27px; height: 27px; }
+.vo-country-courses { padding-block: 66px; background: var(--country-cyan); color: #fff; }
+.vo-country-courses .vo-eyebrow { color: #e1f7fc; }
+.vo-country-course-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 17px; margin: 29px 0 0; list-style: none; padding: 0; }
+.vo-country-course-list li { display: flex; align-items: center; gap: 13px; background: var(--vo-dark); padding: 13px 18px; font-size: 14px; font-weight: 550; border-radius: 3px; }
+.vo-country-course-list svg { color: #73d5e7; width: 23px; height: 23px; }
+.vo-country-course-help { background: var(--vo-coral); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 21px; margin-top: 13px; border-radius: 4px; }
+.vo-country-course-help h3 { font-size: 20px; font-weight: 750; line-height: 1.4; }
+.vo-country-course-help a { display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 11px 20px; background: white; border-radius: 22px 22px 22px 3px; color: var(--vo-ink); font-size: 13px; font-weight: 750; white-space: nowrap; }
+.vo-country-course-help a:hover { background: #fff1ed; }
+.vo-country-universities { padding-block: 47px; background: var(--country-pale); }
+.vo-country-section-top { display: flex; justify-content: space-between; gap: 25px; align-items: center; }
+.vo-country-section-top h2 { font-size: clamp(25px, 2.5vw, 33px); max-width: 880px; }
+.vo-country-scroll-buttons { display: flex; gap: 9px; flex-shrink: 0; }
+.vo-country-scroll-buttons button { width: 39px; height: 39px; border-radius: 50%; background: white; border: 1px solid #cbdcdf; font-size: 19px; color: var(--vo-teal); transition: background .2s; }
+.vo-country-scroll-buttons button:hover { color: white; background: var(--vo-teal); }
+.vo-country-logo-list { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #b4cdd4 transparent; scroll-snap-type: x mandatory; list-style: none; padding: 23px 0 13px; margin-top: 16px; }
+.vo-country-logo-list li { flex: 0 0 calc((100% - 88px) / 5); scroll-snap-align: start; display: grid; place-items: center; min-width: 150px; padding: 14px; background: #fff; border-radius: 7px; border: 1px solid #e5eded; }
+.vo-country-logo-list img { object-fit: contain; width: 100%; height: 75px; }
+.vo-country-tables + .vo-country-tables { padding-top: 0; }
+.vo-country-university { background: var(--country-pale); padding-block: 65px; }
+.vo-country-university-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 65px; }
+.vo-country-university-icon { display: grid; place-items: center; width: 65px; height: 65px; color: var(--vo-teal); background: #dfecef; border-radius: 16px 16px 16px 3px; margin-bottom: 23px; }
+.vo-country-university-icon svg { width: 35px; height: 35px; }
+.vo-country-university-copy { border-left: 3px solid var(--country-cyan); padding-left: 33px; }
+.vo-country-university-copy h3 { font-size: 24px; line-height: 1.4; font-weight: 750; margin-bottom: 15px; }
+.vo-country-university-copy p { color: #4e636c; font-size: 15px; line-height: 1.9; }
+.vo-country-scholarships h2 { font-size: 30px; text-align: center; margin-bottom: 27px; }
+.vo-country-scholarship-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #dce6e7; border-radius: 7px; overflow: hidden; }
+.vo-country-scholarship-list li { display: flex; align-items: center; gap: 15px; padding: 20px 24px; border: 1px solid #e7eeee; font-size: 14px; line-height: 1.7; background: #f7fafa; }
+.vo-country-scholarship-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.vo-country-scholarship-list svg { color: #27849a; }
+.vo-country-scholarships + .vo-country-tables { padding-top: 0; }
+.vo-country-tables > div > h2 { margin-bottom: 34px; text-align: center; }
+.vo-country-table-grid { display: grid; gap: 35px; }
+.vo-country-table-pair { grid-template-columns: 1fr 1fr; }
+.vo-country-table-card { min-width: 0; }
+.vo-country-table-card h3 { margin-bottom: 17px; font-size: 20px; font-weight: 650; line-height: 1.5; }
+.vo-country-table-scroll { overflow-x: auto; border: 1px solid #d5e1e3; border-radius: 6px; box-shadow: 0 5px 15px #0c303e08; }
+.vo-country table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; line-height: 1.7; }
+.vo-country thead { background: var(--vo-dark); color: white; }
+.vo-country thead th { padding: 15px 18px; font-weight: 650; border-right: 1px solid #ffffff18; }
+.vo-country tbody th, .vo-country td { padding: 12px 18px; border-bottom: 1px solid #e1e8e8; font-weight: 450; }
+.vo-country tbody th { color: var(--vo-ink); }
+.vo-country tbody tr:nth-child(even) { background: #f0f4f5; }
+.vo-country tbody tr:hover { background: #e6f3f5; }
+.vo-country-table-note { color: #627981; font-size: 12px; margin-top: 13px; }
+.vo-country-admissions { background: #f8faf9; }
+.vo-country-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; list-style: none; padding: 0; margin-top: 33px; }
+.vo-country-steps li { display: flex; gap: 20px; align-items: flex-start; padding: 25px; background: white; border: 1px solid #dce6e6; border-radius: 9px; }
+.vo-country-step-number { color: var(--country-cyan); font: 750 27px/1.25 'Manrope', sans-serif; }
+.vo-country-steps h3 { font-size: 16px; font-weight: 750; line-height: 1.5; }
+.vo-country-steps p { margin-top: 9px; color: #5d727b; font-size: 13px; line-height: 1.85; }
+.vo-country-steps li > svg { color: #97b0b9; width: 24px; margin-left: auto; }
+.vo-country-cta { position: relative; isolation: isolate; background: var(--vo-dark); color: white; padding-block: 40px; }
+.vo-country-cta > .vo-container { display: flex; justify-content: space-between; gap: 40px; align-items: center; }
+.vo-country-cta h2 { max-width: 700px; font-size: clamp(26px, 2.7vw, 35px); }
+.vo-country-cta .vo-button { flex-shrink: 0; font-size: 13px; }
+.vo-country-cta-photo { padding-block: 77px; }
+.vo-country-cta-photo::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #0c303ef5, #0c303eb5); }
+.vo-country-cta-background { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.vo-country-cta .vo-eyebrow { color: #b7e3ed; letter-spacing: .5px; }
+.vo-country-documents { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; list-style: none; padding: 0; margin-top: 30px; }
+.vo-country-documents li { display: flex; align-items: center; gap: 15px; min-height: 62px; padding: 15px 0; border-bottom: 1px solid #cde0e5; font-size: 14px; }
+.vo-country-documents svg { width: 23px; height: 23px; color: #4d8191; }
+.vo-country-document-check { margin-left: auto; color: #168e9c; font-size: 15px; }
+.vo-country-reviews { padding-block: 65px; background: #f5efed; }
+.vo-country-reviews h2 { color: var(--vo-coral); }
+.vo-country-review-layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 40px; margin-top: 34px; }
+.vo-country-review-summary { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.vo-country-review-summary img { border: 1px solid #e5dddb; border-radius: 5px; }
+.vo-country-review-summary h3 { font-size: 15px; font-weight: 750; line-height: 1.5; margin-top: 5px; }
+.vo-country-review-summary p { font-size: 11px; color: #5b6d74; line-height: 1.75; }
+.vo-country-review-summary strong { font-size: 14px; }
+.vo-country-review-summary > span:not(.vo-country-stars) { font-size: 12px; }
+.vo-country-review-summary .vo-text-link { margin-top: 10px; font-size: 12px; gap: 25px; }
+.vo-country-stars { color: #d88d0c; font-size: 19px; letter-spacing: 2px; line-height: 1.4; }
+.vo-country-review-list { display: flex; align-items: flex-start; gap: 18px; overflow-x: auto; padding: 3px 1px 17px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #d7c5c2 transparent; }
+.vo-country-review-card { flex: 0 0 calc((100% - 18px) / 2); min-width: 260px; background: #fff; border: 1px solid #e9e3e1; border-radius: 10px; box-shadow: 0 4px 9px #503b3307; padding: 24px; scroll-snap-align: start; }
+.vo-country-review-person { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.vo-country-review-person h3 { font-size: 12px; font-weight: 750; }
+.vo-country-review-avatar { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fbe6de; color: #a95227; font-weight: 750; }
+.vo-country-review-card:nth-child(3n+2) .vo-country-review-avatar { background: #ddf1e8; color: #267857; }
+.vo-country-google { font-size: 18px; font-weight: 750; color: #4285f4; margin-left: auto; }
+.vo-country-review-card details { font-size: 13px; line-height: 1.8; margin-top: 12px; color: #4e636c; }
+.vo-country-review-card summary { list-style: none; }
+.vo-country-review-card summary::-webkit-details-marker { display: none; }
+.vo-country-review-excerpt { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.vo-country-review-more { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 650; color: #28798e; margin-top: 17px; }
+.vo-country-review-card details[open] .vo-country-review-excerpt { display: none; }
+.vo-country-review-card details[open] p { margin-top: 12px; }
+.vo-country-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; margin-top: 30px; }
+.vo-country-video-grid.vo-country-video-single { grid-template-columns: minmax(0, 1fr); max-width: 740px; margin-inline: auto; }
+.vo-country-video-card { min-width: 0; overflow: hidden; border: 1px solid #dce7e8; border-radius: 9px; background: #fff; }
+.vo-country-video-card iframe, .vo-country-video-preview { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.vo-country-video-preview { position: relative; isolation: isolate; display: grid; place-items: center; background: var(--vo-dark); }
+.vo-country-video-preview img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .53; }
+.vo-country-video-symbol { display: grid; place-items: center; width: 55px; height: 42px; color: #fff; background: #dc2640; border-radius: 11px; }
+.vo-country-video-symbol svg { width: 25px; height: 25px; }
+.vo-country-video-soon { position: absolute; bottom: 9px; left: 13px; font-size: 10px; color: #fff; background: #0c303ebf; padding: 2px 9px; border-radius: 3px; }
+.vo-country-video-card h3 { padding: 16px 18px; font-size: 13px; font-weight: 650; }
+.vo-country .vo-faq-grid { grid-template-columns: .65fr 1.35fr; gap: 65px; }
+.vo-country .vo-faq-grid > div > p:not(.vo-eyebrow) { margin-top: 19px; font-size: 15px; max-width: 270px; }
+.vo-country .vo-faq { background: #f5f8f8; border-radius: 5px; border: 1px solid #e0e8e9; }
+.vo-country .vo-faq + .vo-faq { margin-top: 10px; }
+.vo-country .vo-faq summary { font-size: 14px; }
+.vo-country .vo-consultation { background: var(--country-cyan); color: #fff; padding-block: 72px; }
+.vo-country .vo-consultation-grid { grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: start; }
+.vo-country .vo-consultation-copy { padding-top: 18px; }
+.vo-country .vo-consultation-copy h2 { color: white; max-width: 400px; font-size: clamp(34px, 3.5vw, 46px); }
+.vo-country .vo-consultation-copy > p { color: #effbff; }
+.vo-country .vo-consultation-copy .vo-eyebrow { color: #d1f5ff; }
+.vo-country .vo-consultation-call { border-color: #ffffff45; }
+.vo-country .vo-consultation-call a, .vo-country .vo-consultation-call svg { color: white; }
+.vo-country .vo-form-shell #consultation-form { padding: 30px; border-radius: 10px; border-color: #ffffff80; box-shadow: 0 14px 40px #0c303e18; color: var(--vo-ink); }
+.vo-country .vo-form-shell h3 { font-size: 23px; }
+.vo-country .vo-form-shell label { font-size: 10px; }
+.vo-country .vo-form-shell [class~='sm:col-span-2'] { grid-column: auto; }
+.vo-country .vo-form-shell input, .vo-country .vo-form-shell select, .vo-country .vo-form-shell textarea { font-size: 12px; }
+.vo-country .vo-form-shell button[type=submit] { background: var(--vo-dark); box-shadow: none; font-size: 14px; border-radius: 6px; }
+.vo-country .vo-form-shell button[type=submit]:hover { background: var(--vo-teal); }
+@media (max-width: 1000px) {
+    .vo-country-hero-grid { min-height: 400px; }
+    .vo-country-facts-grid { gap: 35px; }
+    .vo-country-facts-art { padding: 10px 12px 80px; }
+    .vo-country-review-layout { grid-template-columns: 205px minmax(0, 1fr); gap: 25px; }
+    .vo-country-review-card { flex-basis: 80%; }
+    .vo-country .vo-consultation-grid { gap: 35px; }
+    .vo-country-cta > .vo-container { align-items: flex-start; flex-direction: column; gap: 25px; }
+}
+@media (max-width: 719px) {
+    .vo-country .vo-country-section { padding-block: 50px; }
+    .vo-country h2 { font-size: 29px; letter-spacing: -.8px; }
+    .vo-country-breadcrumb { font-size: 10px; }
+    .vo-country-hero-grid { grid-template-columns: 1fr; gap: 0; }
+    .vo-country-hero-copy { padding-block: 40px 22px; }
+    .vo-home .vo-country-hero h1 { font-size: 36px; letter-spacing: -1.3px; }
+    .vo-country-hero-description { font-size: 14px; margin-block: 17px 22px; }
+    .vo-country-hero-art { max-width: 460px; width: 100%; margin-inline: auto; padding-top: 0; }
+    .vo-country-hero-links { margin-top: 17px; }
+    .vo-country-intro { padding-block: 43px 47px; }
+    .vo-country-intro > div > p:not(.vo-eyebrow) { font-size: 14px; }
+    .vo-country-facts-grid { grid-template-columns: 1fr; gap: 33px; }
+    .vo-country-facts-art { max-width: 400px; margin-inline: auto; }
+    .vo-country-facts-art > img { max-height: 300px; }
+    .vo-country-facts li { padding: 13px 15px; font-size: 13px; }
+    .vo-country-courses { padding-block: 45px; }
+    .vo-country-course-list { grid-template-columns: 1fr; gap: 8px; }
+    .vo-country-course-list li { font-size: 13px; }
+    .vo-country-course-help { flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+    .vo-country-course-help h3 { font-size: 19px; }
+    .vo-country-universities { padding-block: 37px; }
+    .vo-country-section-top { align-items: flex-start; gap: 15px; }
+    .vo-country-section-top h2 { font-size: 25px; }
+    .vo-country-scroll-buttons { gap: 6px; }
+    .vo-country-scroll-buttons button { width: 32px; height: 32px; font-size: 16px; }
+    .vo-country-logo-list { gap: 12px; }
+    .vo-country-logo-list li { flex-basis: 43%; min-width: 125px; }
+    .vo-country-logo-list img { height: 62px; }
+    .vo-country-table-pair { grid-template-columns: 1fr; }
+    .vo-country-university { padding-block: 45px; }
+    .vo-country-university-grid { grid-template-columns: 1fr; gap: 28px; }
+    .vo-country-university-copy { padding-left: 20px; }
+    .vo-country-university-copy h3 { font-size: 21px; }
+    .vo-country-university-copy p { font-size: 14px; }
+    .vo-country-scholarships h2 { font-size: 27px; text-align: left; }
+    .vo-country-scholarship-list { grid-template-columns: 1fr; }
+    .vo-country-scholarship-list li { padding: 17px 20px; font-size: 13px; }
+    .vo-country-table-card h3 { font-size: 18px; }
+    .vo-country table { font-size: 11px; min-width: 320px; }
+    .vo-country thead th, .vo-country tbody th, .vo-country td { padding: 11px 13px; }
+    .vo-country-tables + .vo-country-tables { padding-top: 0; }
+    .vo-country-steps { grid-template-columns: 1fr; gap: 13px; }
+    .vo-country-steps li { padding: 21px 17px; gap: 15px; }
+    .vo-country-step-number { font-size: 24px; }
+    .vo-country-steps p { font-size: 12px; }
+    .vo-country-cta-photo { padding-block: 55px; }
+    .vo-country-documents { grid-template-columns: 1fr; }
+    .vo-country-documents li { font-size: 13px; }
+    .vo-country-reviews { padding-block: 45px; }
+    .vo-country-review-layout { grid-template-columns: 1fr; gap: 25px; }
+    .vo-country-review-summary { align-items: center; text-align: center; }
+    .vo-country-review-summary p { max-width: 320px; }
+    .vo-country-review-card { min-width: 255px; flex-basis: 85%; }
+    .vo-country-video-grid { grid-template-columns: 1fr; gap: 21px; }
+    .vo-country .vo-faq-grid { grid-template-columns: 1fr; gap: 28px; }
+    .vo-country .vo-faq-grid > div > p:not(.vo-eyebrow) { max-width: none; margin-top: 12px; }
+    .vo-country .vo-faq summary { font-size: 13px; }
+    .vo-country .vo-consultation { padding-block: 48px; }
+    .vo-country .vo-consultation-grid { grid-template-columns: 1fr; gap: 30px; }
+    .vo-country .vo-consultation-copy { padding-top: 0; }
+    .vo-country .vo-consultation-copy h2 { font-size: 33px; }
+    .vo-country .vo-form-shell #consultation-form { padding: 24px 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:has(.vo-country) { scroll-behavior: auto; }
+}

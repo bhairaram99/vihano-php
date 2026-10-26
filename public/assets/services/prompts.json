@@ -1,0 +1,17 @@
+{
+  "generator": "Built-in image_gen",
+  "images": {
+    "career-counselling.webp": {
+      "prompt": "Photorealistic natural editorial photograph for a premium Indian study abroad career counselling website. Wide landscape 3:2 composition: a friendly Indian female education counsellor around thirty in an elegant teal blazer helping an Indian university-age adult student plan study abroad at a contemporary light-filled office table, open laptop and blank application folder, warm natural window light, greenery and pale neutral interior, candid authentic expressions, welcoming professional mood, teal and warm cream accents. Medium-wide framing with subjects on right half and quiet darker background on left suitable for website hero text. No text, no readable lettering, no logos, no watermark, no graphic overlays.",
+      "format": "WebP"
+    },
+    "student-accommodation.webp": {
+      "prompt": "Photorealistic natural editorial photograph for a premium study abroad student accommodation website. Wide landscape 3:2 composition: two international university-age adult students including an Indian woman arriving at a beautiful modern student apartment, smiling as they explore the bright shared living space, a suitcase and backpack, comfortable sofa, study desk, plants and large daylight windows, tasteful warm wood and muted teal interior accents, authentic natural lifestyle photography, inviting safe comfortable mood. Medium-wide framing, subjects on right half and quiet interior on left suitable for website hero text. No text, no readable lettering, no logos, no watermark, no graphic overlays.",
+      "format": "WebP"
+    },
+    "pre-departure-support.webp": {
+      "prompt": "Photorealistic natural editorial photograph for a premium Indian study abroad pre-departure support website. Wide landscape 3:2 composition: Indian university-age adult woman and man preparing for their first international study trip in a contemporary bright departure lounge, discussing their travel folder with an Indian education adviser, a carry-on suitcase and backpack, passports without readable details, warm hopeful candid expressions, soft morning window light, distant airport windows, muted teal and cream accents, beautiful realistic editorial travel and education photography. Subjects on right half with calm darker out-of-focus background on left suitable for website hero text. No text, no readable signage, no logos, no watermark, no graphic overlays.",
+      "format": "WebP"
+    }
+  }
+}

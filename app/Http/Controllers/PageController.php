@@ -11,20 +11,32 @@ use Illuminate\Support\Facades\Auth;
 
 class PageController extends Controller
 {
+    public function search(Request $request)
+    {
+        $validated = $request->validate(['q' => 'nullable|string|max:100']);
+        $query = trim($validated['q'] ?? '');
+        $results = Page::published()->with('seo')
+            ->when($query === '', fn ($q) => $q->whereRaw('1 = 0'))
+            ->where('title', 'like', '%'.$query.'%')
+            ->orderBy('title')->paginate(12)->withQueryString();
+        $meta = ['title' => 'Search | Vihaan Overseas', 'robots' => 'noindex, follow'];
+        return view('pages.search', compact('query', 'results', 'meta'));
+    }
+
     public function home(Request $request)
     {
         $page = Page::with(['activeSections', 'seo'])->where('slug', 'home')->first();
 
-        if (!$page) {
-            abort(404, 'Home page not found. Please run the seeder or create a home page in CMS.');
+        if ($page && !$page->isPublished() && (!Auth::check() || !Auth::user()->isEditor())) {
+            abort(404);
         }
 
         $meta = SeoService::getMeta($page);
         $captcha = CaptchaService::generate();
 
-        return view('pages.home', [
+        return view(isset($page?->content_json['blocks']) ? 'pages.managed' : 'pages.home', [
             'page' => $page,
-            'sections' => $page->activeSections,
+            'sections' => $page?->activeSections ?? collect(),
             'meta' => $meta,
             'captcha' => $captcha,
         ]);

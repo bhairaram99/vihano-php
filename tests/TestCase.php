@@ -14,5 +14,6 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
         $this->seed(CmsSeeder::class);
+        $this->seed(\Database\Seeders\WebsiteContentSeeder::class);
     }
 }

@@ -90,7 +90,7 @@ The database seeder provisions initial administrator accounts with distinct role
 - PHP 8.2 or higher (with `pdo_mysql`, `curl`, `mbstring`, `openssl`, `xml`)
 - Composer 2.x
 - MySQL 8.0+ or MariaDB 10.4+
-- Node.js 18+ & NPM
+- Node.js 20.19+ or 22.12+ & npm (build machine only)
 
 ### Setup Steps
 
@@ -125,14 +125,23 @@ The database seeder provisions initial administrator accounts with distinct role
 
 6. **Run Development Server**:
    ```bash
-   php artisan serve --port=8000
+   php artisan serve --host=127.0.0.1 --port=8001
    ```
-   - Public Website: `http://localhost:8000`
-   - Admin Login: `http://localhost:8000/admin/login`
+   - Public Website: `http://127.0.0.1:8001`
+   - Admin Login: `http://127.0.0.1:8001/admin/login`
+
+   For local development, set `APP_URL=http://127.0.0.1:8001` and
+   `SERVER_PORT=8001` in `.env`. `SERVER_PORT` also makes `php artisan serve`
+   (including the server launched by `composer dev`) use port 8001 by default.
+   After changing `.env`, run `php artisan config:clear` and restart any running
+   development server. `APP_URL` controls generated URLs; it does not set the
+   server's listening port.
 
 ---
 
 ## 5. Automated Testing & Verification
+
+For production deployment, use [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md) and `bash deploy.sh`. Build `public/build` locally and commit it with frontend changes; the Hostinger server does not need Node/npm. Never run the local `migrate:fresh --seed` setup instructions against a production database.
 
 The application includes an extensive suite of automated tests verifying page rendering, role authorization, CSRF protection, malicious SVG/file upload blocks, XSS escaping, sitemap generation, and SEO diagnostics:
 

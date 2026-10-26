@@ -17,7 +17,16 @@ class SettingController extends Controller
 
     public function update(Request $request)
     {
-        $inputs = $request->except(['_token', '_method']);
+        $rules = [];
+        foreach (SiteSetting::where('group', '!=', 'system')->get() as $setting) {
+            $rules[$setting->key] = ['sometimes', 'nullable', 'string', 'max:20000'];
+            if (str_ends_with($setting->key, '_url')) {
+                $rules[$setting->key][] = function ($attribute, $value, $fail) {
+                    if ($value && \App\Services\Website::url($value) === '#' && $value !== '#') $fail('Use a local path or an http/https link.');
+                };
+            }
+        }
+        $inputs = $request->validate($rules);
 
         foreach ($inputs as $key => $value) {
             $existing = SiteSetting::where('key', $key)->first();

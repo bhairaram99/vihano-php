@@ -19,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\View::composer(['layouts.home', 'pages.managed'], function ($view) {
+            if (!array_key_exists('site', $view->getData())) {
+                $view->with(\App\Services\Website::viewData());
+            }
+        });
     }
 }

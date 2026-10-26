@@ -1,0 +1,30 @@
+{
+  "generator": "Built-in image_gen",
+  "purpose": "Distinct IELTS and PTE coaching hero and study photographs",
+  "images": {
+    "ielts-hero.webp": {
+      "prompt": "Photorealistic natural editorial photograph for an IELTS coaching website hero, square composition: three Indian university-age adult students collaborating with an English tutor at a bright modern library table, open notebooks and books, one student speaking confidently while others listen, warm window daylight, subtle teal furnishings, beautiful realistic candid expressions, premium education photography, subjects centered with safe crop margins. No text, letters, logos, watermark or graphic overlays.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    },
+    "pte-hero.webp": {
+      "prompt": "Photorealistic natural editorial photograph for a PTE coaching website hero, square composition: Indian university-age adult woman in a modern bright language lab wearing over-ear headset with microphone, practicing spoken English at a desktop computer, another adult student softly blurred in background, notebooks at desk, sunlit contemporary interior, subtle teal and warm neutral palette, confident focused expression, premium realistic education photography, subjects centered with safe crop margins. No text, readable screen text, logos, watermark or graphic overlays.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    },
+    "ielts-study.webp": {
+      "prompt": "Photorealistic natural editorial photograph for an IELTS study benefits website section, square composition: Indian university-age adult woman studying English with a female tutor in an airy contemporary campus library, seated together reviewing an open book and handwritten notes, friendly engaged expressions, bookshelves blurred in background, natural sunlight, rich teal cardigan and cream warm neutrals, polished realistic education campaign photography, generous safe crop margins. No text, legible lettering, logos, watermark or graphic overlays.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    },
+    "pte-study.webp": {
+      "prompt": "Photorealistic natural editorial photograph for a PTE training benefits website section, square composition: two Indian university-age adult students a man and woman collaborating at a laptop in a beautiful sunlit university study lounge, one wears headset around neck, notebooks and pencil on desk, tutor giving feedback beside them, candid optimistic expressions, contemporary teal accents and warm natural wood, realistic premium education campaign photography, generous safe crop margins. No text, readable screen text, logos, watermark or graphic overlays.",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1024
+    }
+  }
+}

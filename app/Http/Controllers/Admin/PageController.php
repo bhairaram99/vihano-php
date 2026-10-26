@@ -41,6 +41,7 @@ class PageController extends Controller
     public function create()
     {
         $templates = [
+            'managed' => 'Database-driven Website Page',
             'default' => 'Standard Content Page',
             'home' => 'Home Page Layout',
             'about' => 'About Us Layout',
@@ -57,6 +58,9 @@ class PageController extends Controller
 
     public function store(Request $request)
     {
+        if (is_string($request->input('slug'))) {
+            $request->merge(['slug' => implode('/', array_map(fn ($part) => Str::slug($part), explode('/', trim($request->input('slug'), '/'))))]);
+        }
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:pages,slug',
@@ -65,8 +69,13 @@ class PageController extends Controller
             'published_at' => 'nullable|date',
         ]);
 
-        $validated['slug'] = Str::slug($validated['slug']);
+        $validated['slug'] = implode('/', array_map(fn ($part) => Str::slug($part), explode('/', trim($validated['slug'], '/'))));
         $validated['author_id'] = Auth::id();
+        if ($validated['template'] === 'managed') {
+            $validated['content_json'] = ['blocks' => [
+                ['type' => 'banner', 'enabled' => true, 'data' => ['title' => $validated['title'], 'subtitle' => '', 'eyebrow' => 'VIHAAN OVERSEAS']],
+            ]];
+        }
 
         if ($validated['status'] === 'published' && empty($validated['published_at'])) {
             $validated['published_at'] = now();
@@ -96,6 +105,7 @@ class PageController extends Controller
         $page->load(['sections', 'revisions.user', 'seo']);
 
         $templates = [
+            'managed' => 'Database-driven Website Page',
             'default' => 'Standard Content Page',
             'home' => 'Home Page Layout',
             'about' => 'About Us Layout',
@@ -112,6 +122,9 @@ class PageController extends Controller
 
     public function update(Request $request, Page $page)
     {
+        if (is_string($request->input('slug'))) {
+            $request->merge(['slug' => implode('/', array_map(fn ($part) => Str::slug($part), explode('/', trim($request->input('slug'), '/'))))]);
+        }
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => ['required', 'string', 'max:255', Rule::unique('pages')->ignore($page->id)],
@@ -138,7 +151,7 @@ class PageController extends Controller
 
         // Keep slug normalized (except 'home')
         if ($page->slug !== 'home' || $validated['slug'] !== 'home') {
-            $validated['slug'] = Str::slug($validated['slug']);
+            $validated['slug'] = implode('/', array_map(fn ($part) => Str::slug($part), explode('/', trim($validated['slug'], '/'))));
         }
 
         // Save revision snapshot before updating
@@ -160,7 +173,7 @@ class PageController extends Controller
             'slug' => $validated['slug'],
             'template' => $validated['template'],
             'status' => $validated['status'],
-            'published_at' => $validated['status'] === 'published' && empty($validated['published_at']) ? now() : $validated['published_at'],
+            'published_at' => $validated['status'] === 'published' && empty($validated['published_at']) ? now() : ($validated['published_at'] ?? null),
         ]);
 
         // Parse JSON-LD if provided

@@ -6,8 +6,8 @@
 @section('content')
 <div class="space-y-8" x-data="{
     activeTab: 'general',
-    seoTitle: '{{ addslashes(old('seo_title', $page->seo?->seo_title ?? $page->title)) }}',
-    seoDesc: '{{ addslashes(old('meta_description', $page->seo?->meta_description ?? '')) }}'
+    seoTitle: {{ \Illuminate\Support\Js::from(old('seo_title', $page->seo?->seo_title ?? $page->title)) }},
+    seoDesc: {{ \Illuminate\Support\Js::from(old('meta_description', $page->seo?->meta_description ?? '')) }}
 }">
 
     <!-- Top Action Header -->
@@ -21,6 +21,7 @@
         </div>
 
         <div class="flex items-center gap-2">
+            <a href="{{ route('admin.pages.content.edit', $page) }}" class="px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-bold">Edit Website Content</a>
             <a href="{{ route('admin.pages.sections.index', $page) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 <span>Section Builder ({{ $page->sections->count() }})</span>
@@ -31,7 +32,7 @@
                 <span>Revisions ({{ $page->revisions->count() }})</span>
             </a>
 
-            <a href="{{ route('page.show', $page->slug) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-bold transition-colors">
+            <a href="{{ $page->getUrl() }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-bold transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 <span>Preview Page</span>
             </a>
@@ -323,8 +324,8 @@
                           id="json_ld_schema" 
                           rows="10" 
                           placeholder="{
-  &quot;@context&quot;: &quot;https://schema.org&quot;,
-  &quot;@type&quot;: &quot;Course&quot;,
+  &quot;@@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@@type&quot;: &quot;Course&quot;,
   &quot;name&quot;: &quot;IELTS Coaching Gandhinagar&quot;
 }"
                           class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono bg-slate-950 text-sky-300 focus:border-sky-500 outline-none">{{ old('json_ld_schema', $page->seo?->json_ld_schema ? json_encode($page->seo->json_ld_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) : '') }}</textarea>

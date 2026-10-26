@@ -1,0 +1,66 @@
+.vo-spoken-page h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.2; letter-spacing: -1px; font-weight: 800; }
+.vs-hero .vc-photo-label { display: flex; gap: 10px; align-items: center; }
+.vs-hero .vc-photo-label svg { width: 25px; height: 25px; color: #f34045; }
+.vo-spoken-page .vo-about-visual img { width: 100%; aspect-ratio: 1.12; height: auto; object-fit: cover; border-radius: 24px; }
+.vs-section { padding: 80px 0; }
+.vs-heading { max-width: 780px; margin: 0 auto 40px; text-align: center; }
+.vs-heading .vo-eyebrow { margin-bottom: 15px; }
+.vs-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 45px; }
+.vs-features article { display: flex; align-items: flex-start; gap: 20px; padding: 25px 0; border-bottom: 1px solid #deeaeb; }
+.vs-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: #e8f3f3; color: #197386; flex-shrink: 0; }
+.vs-icon svg { width: 27px; height: 27px; }
+.vs-features h3, .vs-method h3, .vs-enrollment h3 { font-size: 17px; font-weight: 750; line-height: 1.4; margin-bottom: 9px; }
+.vs-features p, .vs-enrollment p { font-size: 14px; line-height: 1.8; color: #61767e; }
+.vs-method { background: #103d4e; color: white; }
+.vs-method .vo-eyebrow { color: #a8e1e4; }
+.vs-method h2 { color: white; }
+.vs-method-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 60px; align-items: center; }
+.vs-method-photo { position: relative; }
+.vs-method-photo img { width: 100%; aspect-ratio: .9; object-fit: cover; border-radius: 24px; }
+.vs-method-photo > span { position: absolute; bottom: 24px; left: 24px; right: 24px; padding: 17px; background: #ffffffed; border-radius: 12px; color: #103d4e; text-align: center; font-size: 14px; font-weight: 700; }
+.vs-method-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.vs-method-steps li { display: flex; gap: 18px; }
+.vs-method-steps li > span { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #ffffff0d; border: 1px solid #ffffff30; color: #a8e1e4; font-size: 12px; font-weight: 750; }
+.vs-method h3 { color: #ff8587; }
+.vs-method p { color: #d1e1e6; font-size: 14px; line-height: 1.8; }
+.vs-curriculum { background: #f4f7f6; }
+.vs-curriculum-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 25px; }
+.vs-curriculum-grid article { background: white; border: 1px solid #e0e9e6; padding: 32px; border-radius: 20px; }
+.vs-curriculum-grid h3 { font-size: 23px; font-weight: 750; margin: 20px 0; color: #103d4e; }
+.vs-curriculum-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.vs-curriculum-grid article:first-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vs-curriculum-grid li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: #566f78; }
+.vs-curriculum-grid li svg { width: 18px; height: 18px; flex-shrink: 0; color: #20909a; }
+.vs-course-note { display: flex; align-items: center; gap: 30px; margin-top: 25px; background: #e7efec; padding: 22px 28px; border-radius: 14px; font-size: 14px; }
+.vs-course-note > span { flex-shrink: 0; }
+.vs-course-note strong { color: #103d4e; }
+.vs-skills { padding: 30px 0 55px; background: #0b3041; }
+.vs-skills img { display: block; width: 100%; height: auto; max-width: 1150px; margin: auto; }
+.vs-skill-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; list-style: none; padding: 20px 0 0; margin: 0; }
+.vs-skill-tags li { color: #d3e6eb; font-size: 12px; border: 1px solid #ffffff30; padding: 8px 12px; border-radius: 30px; }
+.vs-enrollment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: steps; }
+.vs-enrollment li { position: relative; padding: 28px 28px 28px 70px; border: 1px solid #dce8e9; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px #103d4e04; }
+.vs-step-number { position: absolute; left: 20px; top: 27px; font-size: 13px; font-weight: 800; background: #edf5f4; color: #237b87; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; }
+.vs-enrollment li > svg { width: 26px; height: 26px; color: #f34045; margin-bottom: 15px; }
+.vo-spoken-page .vo-faq-grid { grid-template-columns: .65fr 1.35fr; gap: 65px; }
+@media (max-width: 900px) {
+    .vs-method-grid { gap: 30px; }
+    .vs-features { gap: 0 25px; }
+    .vs-curriculum-grid { grid-template-columns: 1fr 1fr; }
+    .vs-curriculum-grid article:first-child ul { grid-template-columns: 1fr; }
+    .vs-course-note { align-items: flex-start; }
+}
+@media (max-width: 640px) {
+    .vs-section { padding: 48px 0; }
+    .vs-heading { margin-bottom: 28px; }
+    .vs-features, .vs-method-grid, .vs-curriculum-grid, .vs-enrollment, .vo-spoken-page .vo-faq-grid { grid-template-columns: 1fr; }
+    .vs-features article { gap: 15px; padding: 22px 0; }
+    .vs-method-photo img { aspect-ratio: 1.1; }
+    .vs-curriculum-grid article { padding: 25px; }
+    .vs-course-note { flex-direction: column; gap: 12px; }
+    .vs-enrollment li { padding-right: 22px; }
+    .vs-skills { padding: 20px 0 35px; }
+    .vs-skills .vo-container { width: 100%; padding-inline: 0; }
+    .vs-skill-tags { padding-inline: 20px; }
+    .vs-hero .vc-photo-label { left: 10px; right: 10px; padding: 14px; font-size: 12px; }
+}

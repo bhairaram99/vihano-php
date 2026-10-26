@@ -46,7 +46,7 @@
             <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200/80 hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <img src="{{ asset('assets/country/poland.png') }}" class="w-8 h-8 rounded-full border border-slate-200 object-contain p-0.5 bg-white shadow-sm" alt="Poland Flag">
+                        <img src="{{ asset('assets/country/country-flags/poland.png') }}" class="w-8 h-8 rounded-full border border-slate-200 object-contain p-0.5 bg-white shadow-sm" alt="Poland Flag">
                         <h3 class="text-2xl font-bold text-slate-900">Why Choose Poland for MBBS?</h3>
                     </div>
                     <p class="text-slate-600 text-sm leading-relaxed mb-6">
