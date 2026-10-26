@@ -68,7 +68,7 @@ git commit -m "Build production frontend assets"
 git push origin new
 ```
 
-On Windows use `npm.cmd` if PowerShell blocks `npm.ps1`. Vite's existing entry points are `resources/css/app.css` and `resources/js/app.js`; Blade layouts already reference them with `@vite`. Commit `public/build/manifest.json` and **all referenced hashed files**. `.gitignore` excludes public/hot, not public/build. Never commit .env, vendor, node_modules, storage uploads, or Laravel bootstrap caches.
+On Windows use `npm.cmd` if PowerShell blocks `npm.ps1`. Stop the local Vite dev server before running the production asset check, or run that check in the clean checkout below; public/hot is intentionally rejected. Vite's existing entry points are `resources/css/app.css` and `resources/js/app.js`; Blade layouts already reference them with `@vite`. Commit `public/build/manifest.json` and **all referenced hashed files**. `.gitignore` excludes public/hot, not public/build. Never commit .env, vendor, node_modules, storage uploads, or Laravel bootstrap caches.
 
 Rebuild after changing Blade/CSS/JavaScript or build dependencies. This deployment checks build completeness; it does not establish whether someone remembered to rebuild after every source edit. Compiled Blade caches are excluded from Tailwind inputs so a clean build does not depend on stale local views.
 
@@ -202,7 +202,7 @@ cd ~/domains/yellow-cod-219708.hostingersite.com/vihano-php
 DEPLOY_PUBLIC_DIR="$HOME/domains/yellow-cod-219708.hostingersite.com/public_html" bash deploy.sh
 ```
 
-If deploy.sh is not on the server yet, first run `git pull --ff-only origin new`. Later releases are pulled by the script. The checkout must already be on new, with configured origin and no local/untracked changes. DEPLOY_BRANCH and DEPLOY_REMOTE override defaults. Configure non-interactive Git authentication/deploy keys before deploying.
+If deploy.sh is not on the server yet, first run `git pull --ff-only origin new`. Later releases are pulled by the script. The checkout must already be on new, with configured origin and no local/untracked changes or unpublished local commits. After pulling, HEAD must match the fetched release. DEPLOY_BRANCH and DEPLOY_REMOTE override defaults. Configure non-interactive Git authentication/deploy keys before deploying.
 
 Migrations are **off by default**. Pending migrations stop validation instead of declaring the old schema current. Review changes and verify a restorable database backup before explicitly opting in for one deployment:
 
@@ -243,6 +243,14 @@ node tests/deployment/deploy.test.mjs
 bash -n deploy.sh
 php deployment/check.php assets
 ```
+
+An optional integration test clones the committed release, installs the real locked production dependencies, reproduces the Composer script failure, and tests direct Laravel discovery/cache operations with proc_open disabled:
+
+```bash
+COMPOSER_PHAR=/verified/path/to/composer.phar node tests/deployment/bootstrap.test.mjs
+```
+
+It needs a local PHP build with the required extensions and dependency downloads or a populated Composer cache. PHP_BIN selects the PHP executable. DEPLOY_TEST_COMPOSER_CACHE can select a writable cached ZIP directory; COMPOSER_DISABLE_NETWORK=1 permits an offline test when every locked archive is already cached. All configuration is generated inside a temporary clone, with an unreachable test database; it does not use the project's .env or connect to its database.
 
 The shell harness uses temporary Git repositories and command doubles to test deployment control flow; it is not a Hostinger emulator. PHP tests exercise actual environment/build/publishing guards. See deployment/VALIDATION.md for the clean-checkout Composer/bootstrap experiments and their platform limits.
 

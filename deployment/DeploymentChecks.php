@@ -184,9 +184,12 @@ final class DeploymentChecks
     public function verify(): void
     {
         $app = $this->application();
-        foreach ([$app->getCachedConfigPath(), $app->getCachedRoutesPath(), $app->getCachedEventsPath(), $app->getCachedPackagesPath(), $app->getCachedServicesPath()] as $path) {
-            $this->require(is_file($path) && is_readable($path) && is_array(require $path), 'A required Laravel bootstrap cache was not generated correctly.');
+        foreach ([$app->getCachedConfigPath(), $app->getCachedEventsPath(), $app->getCachedPackagesPath(), $app->getCachedServicesPath()] as $path) {
+            $this->require(is_file($path) && is_readable($path) && is_array(require $path), 'Laravel bootstrap cache was not generated correctly: '.basename($path));
         }
+        // A route cache calls setCompiledRoutes; unlike other bootstrap caches,
+        // it does not return an array. The fresh application above loads it.
+        $this->require($app->routesAreCached() && is_readable($app->getCachedRoutesPath()) && $app['router']->getRoutes()->count() > 0, 'The cached routes were not generated or could not be loaded.');
         $this->require(count(glob($app['config']->get('view.compiled').'/*.php')) > 0, 'Compiled Blade views are missing.');
         $this->assets();
     }
