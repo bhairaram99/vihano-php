@@ -1,5 +1,7 @@
 .vo-homepage .vo-pathway { border: 0; aspect-ratio: 5 / 4; border-radius: 14px; background: transparent; box-shadow: 0 12px 30px #0c303e12; }
 .vo-homepage .vo-pathway-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.vo-intro-badge { display: flex; align-items: center; gap: 10px; color: var(--vo-teal); font-size: 15px; font-weight: 750; margin-top: 24px; }
+.vo-intro-badge svg { width: 28px; height: 28px; }
 
 .vh-services { padding: 75px 0 70px; background: #fff; }
 .vh-services-heading { max-width: 900px; margin: 0 auto 36px; text-align: center; }
@@ -15,7 +17,9 @@
 .vh-service-arrow svg { width: 18px; height: 18px; }
 .vh-service:hover .vh-service-arrow, .vh-service:focus-visible .vh-service-arrow { opacity: 1; }
 
-.vo-homepage .vc-contact-copy h2 { color: white; font-size: clamp(31px, 3vw, 43px); line-height: 1.2; letter-spacing: -1.2px; margin: 28px 0 20px; font-weight: 800; }
+.vo-homepage .vc-contact-copy { display: flex; flex-direction: column; justify-content: center; }
+.vo-homepage .vc-contact-copy h2 { color: white; font-size: clamp(31px, 3vw, 43px); line-height: 1.2; letter-spacing: -1.2px; margin: 0 0 20px; font-weight: 800; }
+.vo-homepage .vc-contact-links { margin-top: 32px; }
 .vo-homepage .vc-contact-form h3 { font-size: 27px; }
 
 .vo-homepage .vo-country-reviews { background: #f4f0ed; }

@@ -6,8 +6,8 @@
 @section('content')
 <div class="space-y-8" x-data="{
     activeTab: 'general',
-    seoTitle: '{{ addslashes(old('seo_title', $page->seo?->seo_title ?? $page->title)) }}',
-    seoDesc: '{{ addslashes(old('meta_description', $page->seo?->meta_description ?? '')) }}'
+    seoTitle: {{ \Illuminate\Support\Js::from(old('seo_title', $page->seo?->seo_title ?? $page->title)) }},
+    seoDesc: {{ \Illuminate\Support\Js::from(old('meta_description', $page->seo?->meta_description ?? '')) }}
 }">
 
     <!-- Top Action Header -->
@@ -324,8 +324,8 @@
                           id="json_ld_schema" 
                           rows="10" 
                           placeholder="{
-  &quot;@context&quot;: &quot;https://schema.org&quot;,
-  &quot;@type&quot;: &quot;Course&quot;,
+  &quot;@@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@@type&quot;: &quot;Course&quot;,
   &quot;name&quot;: &quot;IELTS Coaching Gandhinagar&quot;
 }"
                           class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono bg-slate-950 text-sky-300 focus:border-sky-500 outline-none">{{ old('json_ld_schema', $page->seo?->json_ld_schema ? json_encode($page->seo->json_ld_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) : '') }}</textarea>

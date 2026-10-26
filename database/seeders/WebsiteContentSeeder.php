@@ -80,6 +80,7 @@ class WebsiteContentSeeder extends Seeder
         $this->call(ServicePagesSeeder::class);
         $this->call(KnowledgeCenterSeeder::class);
         $this->call(HomepageRefinementsSeeder::class);
+        $this->call(HomepageCopySeeder::class);
     }
 
     private function writeMenu(NavigationMenu $menu, array $items, ?int $parent = null): void

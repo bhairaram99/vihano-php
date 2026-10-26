@@ -218,15 +218,13 @@ html:has(.vo-home) { scroll-behavior: smooth; scroll-padding-top: 100px; }
 .vo-footer-main { display: grid; grid-template-columns: 1.5fr 1.3fr .8fr 1fr; gap: 42px; padding-bottom: 45px; }
 .vo-footer-main h3 { color: white; font-size: 16.5px; font-weight: 800; margin-bottom: 22px; letter-spacing: .4px; }
 .vo-footer-main a:not(.vo-footer-brand > a:first-child) { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.7; margin-block: 10px; color: #d7e8ee; }
-.vo-footer-main a:hover { color: white; }
+.vo-home .vo-footer .vo-footer-main a:hover, .vo-home .vo-footer .vo-footer-main a:focus-visible { color: #EA0030; }
 .vo-footer-brand img { width: 180px; height: 50px; object-fit: contain; object-position: left; }
 .vo-footer-brand > p { font-size: 14.5px; font-weight: 550; color: white; margin-block: 14px 17px; }
 .vo-footer-brand address { font-size: 14px; font-weight: 450; color: #d4e3e8; font-style: normal; line-height: 1.85; max-width: 270px; }
 .vo-footer-countries { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
 .vo-footer-countries a { margin: 0 0 11px !important; }
-.vo-footer-bottom { border-top: 1px solid #517b8860; padding-block: 23px; padding-right: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 13.5px; font-weight: 500; color: #b7ccd3; }
-.vo-footer-bottom a { color: #b7ccd3; font-weight: 500; }
-.vo-footer-bottom a:hover { color: white; }
+.vo-footer-bottom { border-top: 1px solid #517b8860; padding-block: 23px; display: flex; align-items: center; gap: 20px; font-size: 13.5px; font-weight: 500; color: #b7ccd3; }
 .vo-footer-bottom > span { display: flex; align-items: center; gap: 12px; }
 .vo-footer-bottom svg { width: 15px; height: 15px; }
 .vo-whatsapp { position: fixed; bottom: 23px; right: 23px; background: #25b96b; color: white; width: 49px; height: 49px; display: grid; place-items: center; border-radius: 50%; border: 3px solid white; box-shadow: 0 3px 20px #103c4b25; z-index: 45; transition: transform .2s; }

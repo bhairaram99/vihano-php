@@ -8,6 +8,32 @@ use Tests\TestCase;
 
 class ManagedWebsiteTest extends TestCase
 {
+    public function test_page_settings_editor_opens_and_preserves_schema_and_content_when_saved(): void
+    {
+        $page = Page::where('slug', 'about-us')->firstOrFail();
+        $content = $page->content_json;
+        $schema = ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => 'About Vihaan'];
+        $this->actingAs(User::where('role', 'editor')->firstOrFail());
+
+        $this->get(route('admin.pages.edit', $page))->assertOk()
+            ->assertSee('Edit Website Content')
+            ->assertSee('&quot;@context&quot;: &quot;https://schema.org&quot;', false)
+            ->assertSee(route('admin.pages.content.edit', $page));
+        $this->from(route('admin.pages.edit', $page))->put(route('admin.pages.update', $page), [
+            'title' => $page->title, 'slug' => $page->slug, 'template' => $page->template,
+            'status' => $page->status, 'seo_title' => 'Vihaan: "Your future"',
+            'meta_description' => "Your study plans.\nYour next chapter's beginning.",
+            'robots_index' => '1', 'robots_follow' => '1', 'sitemap_include' => '1',
+            'json_ld_schema' => json_encode($schema),
+        ])->assertSessionHasNoErrors()->assertRedirect(route('admin.pages.edit', $page));
+
+        $page->refresh()->load('seo');
+        $this->assertSame($content, $page->content_json);
+        $this->assertSame($schema, $page->seo->json_ld_schema);
+        $this->get(route('admin.pages.edit', $page))->assertOk();
+        $this->get(route('admin.pages.edit', Page::where('slug', 'home')->firstOrFail()))->assertOk();
+    }
+
     public function test_every_requested_page_renders_from_database_content(): void
     {
         $definition = require database_path('content/website.php');

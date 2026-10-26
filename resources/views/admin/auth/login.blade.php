@@ -16,6 +16,7 @@
 
     <style>
         body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        [x-cloak] { display: none !important; }
     </style>
 </head>
 <body class="h-full flex items-center justify-center p-4 selection:bg-sky-500 selection:text-white">
@@ -63,6 +64,7 @@
                     <input type="email" 
                            name="email" 
                            id="email" 
+                           autocomplete="username"
                            required 
                            autofocus
                            value="{{ old('email', 'admin@vihaanoverseas.com') }}" 
@@ -71,17 +73,31 @@
                 </div>
 
                 <!-- Password -->
-                <div>
+                <div x-data="{ showPassword: false }">
                     <label for="password" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                         Password
                     </label>
-                    <input type="password" 
-                           name="password" 
-                           id="password" 
-                           required 
-                           value="VihaanAdmin@2026!"
-                           placeholder="••••••••••••"
-                           class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none transition-all placeholder:text-slate-600">
+                    <div class="relative">
+                        <input type="password"
+                               :type="showPassword ? 'text' : 'password'"
+                               name="password"
+                               id="password"
+                               required
+                               autocomplete="current-password"
+                               placeholder="••••••••••••"
+                               class="w-full pl-4 pr-12 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none transition-all placeholder:text-slate-600">
+                        <button type="button"
+                                @click="showPassword = !showPassword"
+                                :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                                :aria-pressed="showPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                aria-controls="password"
+                                class="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400 rounded-r-xl">
+                            <svg x-show="!showPassword" aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></svg>
+                            <svg x-show="showPassword" x-cloak aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m3 3 18 18M10.6 5.1c.45-.07.92-.1 1.4-.1 6.25 0 9.75 7 9.75 7a18.8 18.8 0 0 1-4 4.7M6.3 6.3A19.1 19.1 0 0 0 2.25 12s3.5 7 9.75 7c2.06 0 3.83-.76 5.3-1.7M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Remember Me -->

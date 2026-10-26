@@ -10,5 +10,5 @@
 <div><h3>{{ $site[$location.'_heading'] ?? $footerMenus->get($location)?->name ?? '' }}</h3><div class="{{ $location === 'footer_destinations' ? 'vo-footer-countries' : '' }}">@foreach(($footerMenus->get($location)?->items ?? collect()) as $link)<a href="{{ \App\Services\Website::url($link->url) }}" target="{{ $link->target }}" @if($link->target === '_blank') rel="noopener noreferrer" @endif>{{ $link->title }}</a>@endforeach</div></div>
 @endforeach
 </div>
-<div class="vo-footer-bottom"><p>{{ $site['footer_copyright'] ?? ('© '.date('Y').' '.($site['site_name'] ?? '').'. All rights reserved.') }}</p><a href="{{ route('admin.login') }}">Admin login</a><a href="#main-content">Back to top ↑</a></div>
+<div class="vo-footer-bottom"><p>{{ $site['footer_copyright'] ?? ('© '.date('Y').' '.($site['site_name'] ?? '').'. All rights reserved.') }}</p></div>
 </div></footer>

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Page, SiteSetting, User};
-use Database\Seeders\HomepageRefinementsSeeder;
+use App\Models\{Page, PageRevision, SiteSetting, User};
+use Database\Seeders\{HomepageCopySeeder, HomepageRefinementsSeeder};
 use Tests\TestCase;
 
 class HomepageTest extends TestCase
@@ -80,5 +80,55 @@ class HomepageTest extends TestCase
         $this->seed(HomepageRefinementsSeeder::class);
         $this->assertSame($saved, $page->fresh()->content_json);
         $this->get('/')->assertOk()->assertSee('My saved counselling label');
+    }
+
+    public function test_writing_team_copy_updates_saved_homepage_once_and_keeps_layout_assets(): void
+    {
+        $page = Page::where('slug', 'home')->firstOrFail();
+        $content = $page->content_json;
+        $content['blocks'][0]['data']['heading'] = 'Previous homepage copy';
+        $content['blocks'][0]['data']['image'] = 'assets/home/Slider-BG.jpg';
+        $page->update(['content_json' => $content]);
+        $otherPage = Page::where('slug', 'about-us')->firstOrFail()->content_json;
+        SiteSetting::where('key', 'homepage_writing_copy_v1')->delete();
+
+        $this->seed(HomepageCopySeeder::class);
+        $updated = $page->fresh()->content_json;
+        $this->assertSame(array_column($content['blocks'], 'type'), array_column($updated['blocks'], 'type'));
+        $this->assertSame('assets/home/Slider-BG.jpg', $updated['blocks'][0]['data']['image']);
+        $this->assertSame($otherPage, Page::where('slug', 'about-us')->firstOrFail()->content_json);
+        $revision = PageRevision::where('page_id', $page->id)->latest('id')->firstOrFail();
+        $this->assertSame($content, $revision->snapshot['page']['content_json']);
+
+        $response = $this->get('/')->assertOk()
+            ->assertSee('Leading Study-abroad Consultant in Gandhinagar')
+            ->assertSee('Renowned Study Abroad Consultant in Gandhinagar')
+            ->assertSee('ICEF Accredited')
+            ->assertSee('You Can Fly To…')
+            ->assertSee('IDP & British Council Certified Mentors')
+            ->assertSee('When should I start planning my study abroad procedure?')
+            ->assertDontSee('A big future. A personal approach.')
+            ->assertDontSee('Your dream score. Our shared goal.');
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($response->getContent());
+        $xpath = new \DOMXPath($dom);
+        $this->assertCount(0, $xpath->query('//footer//a[@href="'.route('admin.login').'" or @href="#main-content"]'));
+
+        // An editor can change the imported copy; subsequent deployments keep their edits.
+        $updated['blocks'][0]['data']['heading'] = 'An editor updated this headline';
+        foreach ($updated['blocks'] as &$block) {
+            if ($block['type'] === 'consultation') unset($block['data']['contact_steps']);
+        }
+        unset($block);
+        $this->actingAs(User::where('role', 'editor')->firstOrFail())
+            ->put(route('admin.pages.content.update', $page), ['mode' => 'fields', 'content' => $updated])
+            ->assertSessionHasNoErrors();
+        $saved = $page->fresh()->content_json;
+        $revisionCount = PageRevision::where('page_id', $page->id)->count();
+        $this->seed(HomepageCopySeeder::class);
+        $this->assertSame($saved, $page->fresh()->content_json);
+        $this->assertSame($revisionCount, PageRevision::where('page_id', $page->id)->count());
+        $this->get('/')->assertOk()->assertSee('An editor updated this headline')
+            ->assertDontSee('vc-contact-steps')->assertDontSee('YOUR NEXT CHAPTER STARTS HERE');
     }
 }

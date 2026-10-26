@@ -32,7 +32,7 @@ class PageContentController extends Controller
         ])->validate();
         foreach ($content['blocks'] as $index => &$block) {
             $rules = ['paragraphs' => 'sometimes|array', 'paragraphs.*' => 'string|max:20000', 'items' => 'sometimes|array|max:100', 'items.*' => 'array', 'courses' => 'sometimes|array|max:20', 'courses.*.title' => 'required|string|max:255', 'courses.*.items' => 'required|array', 'courses.*.items.*' => 'string|max:1000'];
-            foreach (['title', 'heading', 'subheading', 'eyebrow', 'description', 'image', 'image_position', 'button_text', 'button_url', 'trust', 'subtitle', 'form_title', 'form_subtitle', 'closing', 'badge_image', 'name', 'role'] as $field) {
+            foreach (['title', 'heading', 'subheading', 'eyebrow', 'description', 'image', 'image_position', 'button_text', 'button_url', 'trust', 'subtitle', 'form_title', 'form_subtitle', 'closing', 'badge_image', 'badge_text', 'name', 'role'] as $field) {
                 $rules[$field] = 'sometimes|nullable|string|max:20000';
             }
             foreach (['title', 'url', 'image', 'flag', 'description', 'icon', 'name', 'review', 'question', 'answer', 'setting', 'number', 'label'] as $field) {
@@ -108,7 +108,7 @@ class PageContentController extends Controller
                 $rules['items.*.image'] = 'required|string|max:20000';
             }
             if ($block['type'] === 'consultation') {
-                $rules += ['contact_steps' => 'sometimes|array|max:10', 'contact_steps.*.title' => 'required|string|max:500', 'contact_steps.*.description' => 'required|string|max:2000', 'contact_location' => 'sometimes|string|max:500', 'preferred_country' => 'sometimes|string|max:100'];
+                $rules += ['contact_steps' => 'sometimes|array|max:10', 'contact_steps.*.title' => 'required|string|max:500', 'contact_steps.*.description' => 'required|string|max:2000', 'contact_badge' => 'sometimes|nullable|string|max:500', 'contact_location' => 'sometimes|nullable|string|max:500', 'preferred_country' => 'sometimes|string|max:100'];
             }
             $validator = Validator::make($block['data'], $rules);
             if ($validator->fails()) {

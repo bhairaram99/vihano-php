@@ -1,5 +1,5 @@
 <section class="vh-services"><div class="vo-container">
-    <div class="vh-services-heading"><p class="vo-eyebrow">{{ $data['eyebrow'] ?? '' }}</p>
+    <div class="vh-services-heading">@if(!empty($data['eyebrow']))<p class="vo-eyebrow">{{ $data['eyebrow'] }}</p>@endif
         @php($accent = $data['heading_accent'] ?? '')
         <h2>@if($accent !== '' && str_ends_with($data['heading'], $accent)){{ mb_substr($data['heading'], 0, mb_strlen($data['heading']) - mb_strlen($accent)) }}<span>{{ $accent }}</span>@else{{ $data['heading'] }}@endif</h2>
     </div>
