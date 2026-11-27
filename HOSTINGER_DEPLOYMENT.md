@@ -1,53 +1,28 @@
 # Hostinger deployment — vihano-php
 
-Target: `https://yellow-cod-219708.hostingersite.com`, CloudLinux 8, PHP 8.3.36, Composer 2.9.8, Git 2.43.7. Node/npm are **not required on the server**. The repository's deployment branch is currently **`new`**, not `main`. Change `DEPLOY_BRANCH` explicitly if your release branch changes.
+Target: `https://whitesmoke-snake-135669.hostingersite.com`, CloudLinux 8, PHP 8.3.36, Composer 2.9.8, Git 2.43.7. Node/npm are **not required on the server**.
 
-## 1. Configure the document root before enabling the site
+## 1. Quick Automated Deployment (One-Command)
 
-The supplied checkout is `~/domains/yellow-cod-219708.hostingersite.com/public_html/vihano-php`. Its intended document root is **`public/` inside that checkout**. Laravel must never be served from its project root.
-
-### A. If Hostinger support confirms a custom document root is available
-
-Configure the domain's document root to the absolute path returned by:
+SSH into your Hostinger server and run:
 
 ```bash
-cd ~/domains/yellow-cod-219708.hostingersite.com/public_html/vihano-php/public
-pwd -P
+cd ~/domains/whitesmoke-snake-135669.hostingersite.com/vihano-php
+git pull origin main
+bash deploy.sh
 ```
 
-Retain the Git versions of `public/index.php` and `public/.htaccess`. APP_URL must be the HTTPS domain without `/vihano-php` or `/public`. Set the web PHP version and CLI PHP version to compatible versions. Activate SSL and HTTPS redirection in hPanel.
-
-Do not assume hPanel provides this setting: [Hostinger documents that Web/Cloud hosting home directories cannot generally be changed](https://www.hostinger.com/support/1583494-what-is-the-path-to-your-website-s-root-home-directory-and-how-to-change-it-in-hostinger/). For the stated shared-hosting plan, use option B unless support confirms otherwise.
-
-### B. Fixed public_html: keep the application outside the web root
-
-Use this layout instead:
-
-```text
-~/domains/yellow-cod-219708.hostingersite.com/
-├── vihano-php/                 # Git checkout, .env, vendor, storage, public
-└── public_html/                # Public files ONLY; actual fixed document root
-```
-
-Back up the existing domain files/database and put an existing live site in maintenance mode before changing its layout. Move the checkout **once**, after verifying the paths and confirming the destination does not exist:
-
-```bash
-cd ~/domains/yellow-cod-219708.hostingersite.com
-test -d public_html/vihano-php && test ! -e vihano-php
-# Only if those checks succeeded and your backup is verified:
-mv public_html/vihano-php vihano-php
-cd vihano-php
-```
-
-Use a dedicated public_html containing no private application code, `.env`, `.git`, old installation, backups, or SQL dumps. Back up and remove Hostinger placeholder `index.html` / `default.php` files if present. The script does not delete unrelated files for you.
-
-Authorize this specific public_html by creating a marker containing the checkout's absolute path:
-
-```bash
-printf '%s\n' "$(pwd -P)" > ../public_html/.vihaan-public-root
-```
-
-Set `DEPLOY_PUBLIC_DIR` on **every** deployment (commands below). The script copies only the application's public files, generates a front controller referencing the private application and calling `usePublicPath(__DIR__)`, and verifies the external storage link. It preserves unrelated files and older hashed assets. The marker is denied by the generated `.htaccess`. Existing symlink/file conflicts require manual resolution.
+`deploy.sh` automatically performs all necessary deployment steps:
+1. **Auto-detects `public_html`**: Automatically detects `../public_html`, generates the authorization marker (`.vihaan-public-root`), and disables Hostinger's default placeholder (`default.php`).
+2. **Pulls Latest Code**: Automatically synchronizes the latest commits from the active branch (`main` or `new`).
+3. **Restricted Composer Install**: Installs locked production dependencies with `--no-scripts --no-plugins` (safe for environments where `proc_open` is disabled).
+4. **Discovers Packages & Prepares Caches**: Runs `php artisan package:discover` and clears obsolete caches.
+5. **Applies Database Migrations**: Automatically runs `php artisan migrate --force`.
+6. **Auto-Seeds Initial Content & Admin**: Checks if CMS content (home page) and admin accounts exist. If unseeded, automatically executes `php artisan db:seed --class=DatabaseSeeder --force`.
+7. **Compiles Production Caches**: Builds `config:cache`, `route:cache`, `event:cache`, and `view:cache`.
+8. **Publishes to Web Root (`public_html`)**: Copies Vite assets and generates the isolated front-controller `index.php` pointing to `vihano-php`.
+9. **Creates Storage Symlinks**: Links `public_html/storage` to `vihano-php/storage/app/public`.
+10. **Reports Live URLs & Admin Credentials**: Prints direct links to the public site and admin login panel.
 
 This mode needs no public_html replacement symlink, rsync, root access, Node, or PHP subprocess functions. Hostinger must still allow directory access and serving `public_html/storage` through a symlink. If LiteSpeed/account isolation blocks it, request support or review an alternative media-storage configuration; no copy fallback silently leaves new uploads invisible.
 

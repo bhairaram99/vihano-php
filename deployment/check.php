@@ -14,8 +14,8 @@ $mode = $argv[1] ?? '';
 $checks = new DeploymentChecks($root);
 
 try {
-    if (in_array($mode, ['environment', 'prepare', 'connection', 'database', 'verify'], true)) {
-        if (!is_readable($root.'/vendor/autoload.php')) throw new DeploymentFailure('vendor/autoload.php is missing. Composer installation must complete successfully first.');
+    if (in_array($mode, ['environment', 'prepare', 'connection', 'database', 'verify', 'needs-seeding'], true)) {
+        if (!is_readable($root.'/vendor/autoload.php') && !is_file($root.'/vendor/autoload.php')) throw new DeploymentFailure('vendor/autoload.php is missing. Composer installation must complete successfully first.');
         require $root.'/vendor/autoload.php';
     }
     match ($mode) {
@@ -27,6 +27,7 @@ try {
         'prepare' => $checks->prepare(),
         'connection' => $checks->database(false),
         'database' => $checks->database(),
+        'needs-seeding' => $checks->needsSeeding(),
         'storage' => $checks->storage($argv[2] ?? $root.'/public'),
         'verify' => $checks->verify(),
         'publish' => $checks->publish($argv[2] ?? ''),
