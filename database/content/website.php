@@ -10,10 +10,7 @@ $consultation = fn ($heading = 'Take a Step Forward in Right Direction!') => $bl
 $reviews = $block('reviews', [
     'heading' => 'The Ones Who Truly Believed in Us!',
     'description' => 'Vihaan Overseas Pvt. Ltd. - Overseas Education Consultants, IELTS & PTE Classes in Gandhinagar | USA, Canada, UK & More',
-    'items' => [
-        ['name' => 'Krunal Patel', 'stars' => 5, 'review' => 'My experience with vihaan overseas was best so far. All the members are very kind and helpful. Thank you so much for your guidance and constant support.'],
-        ['name' => 'Suresh Parikh', 'stars' => 5, 'review' => 'Great service. Always helpful on time. Got our visa in very short time.'],
-    ],
+    'items' => array_slice(require __DIR__.'/coaching-reviews.php', 0, 2),
 ]);
 $stats = $block('stats', ['items' => [
     ['setting' => 'stat_visa_approvals', 'label' => 'Visa approvals', 'icon' => 'passport'],

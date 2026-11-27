@@ -1,6 +1,6 @@
 <footer class="vo-footer"><div class="vo-container">
 <div class="vo-footer-main"><div class="vo-footer-brand">
-    <a href="{{ route('home') }}"><img src="{{ \App\Services\Website::image($site['site_logo_white'] ?? '') }}" alt="{{ $site['site_name'] ?? '' }}" width="180" height="55" loading="lazy"></a>
+    <a href="{{ route('home') }}"><img src="{{ \App\Services\Website::image($site['site_logo'] ?? '') }}" alt="{{ $site['site_name'] ?? '' }}" width="210" height="62" loading="lazy"></a>
     <p>{{ $site['site_tagline'] ?? '' }}</p><address>{{ $site['contact_address'] ?? '' }}</address>
     @foreach(['contact_phone_1', 'contact_phone_2'] as $key)<a href="tel:{{ preg_replace('/[^+0-9]/', '', $site[$key] ?? '') }}">{{ $site[$key] ?? '' }}</a>@endforeach
     <a href="mailto:{{ $site['contact_email'] ?? '' }}">{{ $site['contact_email'] ?? '' }}</a>
