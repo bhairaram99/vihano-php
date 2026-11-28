@@ -40,7 +40,7 @@ class WebsiteContentSeeder extends Seeder
             }
 
             $defaults = [
-                'general' => ['site_name' => 'Vihaan Overseas Pvt. Ltd.', 'site_tagline' => 'Your Flyover Friend For Study Abroad Journey', 'site_logo' => 'assets/Vihaan-Overseas-Logo___Secondary-scaled.png', 'site_logo_white' => 'assets/vihaan-logo-white.png', 'founded_year' => '2013'],
+                'general' => ['site_name' => 'Vihaan Overseas Pvt. Ltd.', 'site_tagline' => 'Your Flyover Friend For Study Abroad Journey', 'site_logo' => 'assets/Vihaan-Overseas-Logo___Secondary-scaled.png', 'site_logo_white' => 'assets/vihaan-logo-footer.png', 'founded_year' => '2013'],
                 'contact' => ['contact_phone_1' => '+91 9898487038', 'contact_phone_2' => '+91 9898487058', 'contact_email' => 'info@vihaanoverseas.com', 'contact_address' => 'A-314, Pramukh Arcade, Nr. Reliance Cross Road, Kudasan, Gandhinagar - 382421, Gujarat, India', 'whatsapp_number' => '919898487038'],
                 'social' => ['stat_visa_approvals' => '5200+', 'stat_years_experience' => '10+', 'stat_students_counseled' => '14200+', 'stat_success_rate' => '97%', 'stat_universities' => '760+', 'stat_students_enrolled' => '7400+', 'google_reviews_count' => '741 Google reviews', 'google_rating' => '4.9', 'google_reviews_url' => 'https://www.google.com/maps/search/?api=1&query=Vihaan+Overseas+Gandhinagar', 'instagram_url' => 'https://instagram.com/vihaanoverseas', 'facebook_url' => 'https://facebook.com/vihaanoverseas', 'youtube_url' => 'https://youtube.com/@vihaanoverseas', 'linkedin_url' => 'https://linkedin.com/company/vihaanoverseas'],
                 'appearance' => ['nav_cta_text' => 'Inquire now', 'nav_cta_url' => '/contact-us#consultation-form', 'menu_image' => 'assets/home/Countries-megamenu-vihaan.png', 'counselling_label' => 'Book Your Free Counselling'],
@@ -81,6 +81,8 @@ class WebsiteContentSeeder extends Seeder
         $this->call(KnowledgeCenterSeeder::class);
         $this->call(HomepageRefinementsSeeder::class);
         $this->call(HomepageCopySeeder::class);
+        $this->call(HeroPathwaysSeeder::class);
+        $this->call(HomepageVisualsRefreshSeeder::class);
     }
 
     private function writeMenu(NavigationMenu $menu, array $items, ?int $parent = null): void

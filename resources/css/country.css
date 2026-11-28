@@ -104,7 +104,7 @@
 .vo-country-reviews h2 { color: var(--vo-coral); }
 .vo-country-review-layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 40px; margin-top: 34px; }
 .vo-country-review-summary { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
-.vo-country-review-summary img { border: 1px solid #e5dddb; border-radius: 5px; }
+.vo-country-review-summary img { border: 0; border-radius: 0; width: auto; max-width: 165px; height: 46px; object-fit: contain; object-position: left center; }
 .vo-country-review-summary h3 { font-size: 15px; font-weight: 750; line-height: 1.5; margin-top: 5px; }
 .vo-country-review-summary p { font-size: 11px; color: #5b6d74; line-height: 1.75; }
 .vo-country-review-summary strong { font-size: 14px; }
@@ -216,6 +216,7 @@
     .vo-country-reviews { padding-block: 45px; }
     .vo-country-review-layout { grid-template-columns: 1fr; gap: 25px; }
     .vo-country-review-summary { align-items: center; text-align: center; }
+    .vo-country-review-summary img { object-position: center; }
     .vo-country-review-summary p { max-width: 320px; }
     .vo-country-review-card { min-width: 255px; flex-basis: 85%; }
     .vo-country-video-grid { grid-template-columns: 1fr; gap: 21px; }

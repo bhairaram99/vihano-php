@@ -6,8 +6,10 @@ documented in [WEBSITE_CMS.md](WEBSITE_CMS.md). Public page content now uses sav
 controllers, models, and templates.
 
 This project is a Laravel 12 CMS for Vihaan Overseas, using PHP 8.2+, Eloquent,
-MySQL in the local environment, Blade, Tailwind CSS, Alpine.js, and Vite.
+MySQL as the configured runtime database, Blade, Tailwind CSS, Alpine.js, and Vite.
 This is a source-level architecture review, not an exhaustive security audit.
+The updated findings, admin permission matrix, schema inventory and remote
+connection result are in [WEBSITE_REVIEW.md](WEBSITE_REVIEW.md).
 
 ## Request lifecycle
 
@@ -25,9 +27,10 @@ Browser -> public/index.php -> Composer autoloader -> bootstrap/app.php
 ## Public page flow
 
 - `/` calls `PageController::home()`, which loads the `home` page, active sections,
-  and SEO metadata. It generates a captcha and renders `pages.home`. When no
-  homepage record exists, the designed homepage still renders using default SEO
-  metadata, without creating or changing database records.
+  and SEO metadata. Guests can view it only when published and due; editors can
+  preview it. It generates a captcha and renders `pages.managed` when saved blocks
+  exist, otherwise `pages.home`. When no homepage record exists in a working CMS
+  database, the designed homepage still renders using default SEO metadata.
 - `/{slug}` is the final catch-all route. `PageController::show()` loads the page
   and relationships. Guests see only published pages whose publication date has
   arrived; editors can preview drafts. Missing pages return 404.
@@ -99,7 +102,7 @@ SiteSetting reads are cached; setting updates invalidate that cache.
 | vihaanovers | Additional image asset directory outside the web document root |
 | composer.json, composer.lock | PHP dependencies and development scripts |
 | package.json, package-lock.json, vite.config.js | Frontend dependencies and build configuration |
-| .env | Local runtime configuration; contains secrets |
+| .env | Runtime configuration; currently selects remote Hostinger MySQL; contains secrets |
 | .env.example | Production-oriented configuration template |
 | phpunit.xml | Test configuration using an in-memory SQLite database |
 | HOSTINGER_DEPLOYMENT.md | Hosting deployment instructions |
@@ -119,15 +122,27 @@ Vite is a separate frontend asset server; its port does not determine the PHP
 website port. Existing manually stored canonical URLs are not rewritten by
 changing `APP_URL`.
 
-## Verification and observations
+## Verification and observations (26 October 2026)
 
-- `php artisan test`: 30 tests passed, 214 assertions.
-- Local server started successfully on `127.0.0.1:8001`.
-- `/up` and `/admin/login` returned HTTP 200.
-- `/` returns HTTP 200 even when the local database contains no `home` record.
-  Other CMS pages still require their own database content. No database seeding
-  or database reset was performed during the homepage redesign.
-- `home()` does not apply the published scope used by `show()`, so homepage
-  publishing rules differ from other public pages.
-- Existing tests use a seeded in-memory database, so passing tests do not imply
-  that the local MySQL database contains the required CMS content.
+- `php vendor/bin/phpunit --configuration phpunit.xml`: 79 tests passed,
+  1,109 assertions, using SQLite in memory.
+- Deployment shell harness: 14 scenarios passed. Committed Vite asset validation
+  and Bash syntax validation also passed.
+- `home()` now checks `isPublished()`; `show()` applies the published query scope
+  for guests. Both enforce publication timing. Editor preview checks roles.
+- Tests cover the homepage fallback when there is no `home` record in a working
+  CMS schema. This does not provide a fallback for an unreachable database or
+  missing tables.
+- Original local database credentials are commented in `.env`; the active values
+  select the supplied Hostinger database. The Laravel configuration cache was
+  cleared. Passwords remain outside version control.
+- The remote migration command was attempted but failed with MySQL error 1045
+  (access denied). IPv4 and IPv6 retries also failed. No remote schema/data was
+  changed; current migration status and CMS content could not be inspected.
+- The replacement restaurant-database login later succeeded. That account is
+  restricted to its populated restaurant database; creating a separate
+  `u881794817_vihano` database failed with error 1044. Its existing 32 tables were
+  left unchanged. The replacement project connection requires a database/user
+  created through Hostinger Databases Management before migrations can proceed.
+- Automated test success does not establish remote MySQL connectivity or confirm
+  that the remote database contains administrator accounts and website content.

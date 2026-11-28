@@ -10,10 +10,7 @@ $consultation = fn ($heading = 'Take a Step Forward in Right Direction!') => $bl
 $reviews = $block('reviews', [
     'heading' => 'The Ones Who Truly Believed in Us!',
     'description' => 'Vihaan Overseas Pvt. Ltd. - Overseas Education Consultants, IELTS & PTE Classes in Gandhinagar | USA, Canada, UK & More',
-    'items' => [
-        ['name' => 'Krunal Patel', 'stars' => 5, 'review' => 'My experience with vihaan overseas was best so far. All the members are very kind and helpful. Thank you so much for your guidance and constant support.'],
-        ['name' => 'Suresh Parikh', 'stars' => 5, 'review' => 'Great service. Always helpful on time. Got our visa in very short time.'],
-    ],
+    'items' => array_slice(require __DIR__.'/coaching-reviews.php', 0, 2),
 ]);
 $stats = $block('stats', ['items' => [
     ['setting' => 'stat_visa_approvals', 'label' => 'Visa approvals', 'icon' => 'passport'],
@@ -59,16 +56,16 @@ $add = function ($slug, $title, $blocks, $extra = []) use (&$pages) {
 $add('home', 'Home', [
     $block('hero', ['eyebrow' => 'YOUR FUTURE, WITHOUT BORDERS', 'heading' => "Go beyond\nthe dreams.", 'description' => 'Big dreams deserve the right direction. Your journey from Gandhinagar to the world starts here.', 'image' => 'assets/home/Slider-BG.jpg', 'button_text' => 'Begin your journey', 'button_url' => '/contact-us#consultation-form', 'trust' => 'ICEF-accredited guidance. A little clarity. A world of possibilities.']),
     $block('pathways', ['items' => [
-        ['title' => 'Study abroad', 'url' => '/study-abroad', 'image' => 'assets/home/Study-abroad-min.png'],
-        ['title' => 'Vihaan coaching', 'url' => '/coaching', 'image' => 'assets/home/Vihaan-IELTS-and-PTE-Coaching.webp'],
-        ['title' => 'Knowledge Center', 'url' => '/knowledge-center', 'image' => 'assets/home/Knowledge-Centre-min.png'],
-        ['title' => 'Career guidance', 'url' => '/services/career-counseling', 'image' => 'assets/home/Career-Guidance-min.png'],
+        ['title' => 'Study abroad', 'url' => '/study-abroad', 'image' => 'assets/home/hero/pathway-study-abroad.png'],
+        ['title' => 'Vihaan coaching', 'url' => '/coaching', 'image' => 'assets/home/hero/pathway-coaching.png'],
+        ['title' => 'Knowledge Center', 'url' => '/knowledge-center', 'image' => 'assets/home/hero/pathway-knowledge-centre.png'],
+        ['title' => 'Career guidance', 'url' => '/services/career-counseling', 'image' => 'assets/home/hero/pathway-career-guidance.png'],
     ]]),
-    $block('intro', ['eyebrow' => 'MORE THAN JUST COUNSELLING', 'heading' => 'A big future. A personal approach.', 'subheading' => 'Your trusted study abroad consultant in Gandhinagar.', 'paragraphs' => ['Studying abroad is a big step. We make it feel a little simpler. At Vihaan Overseas, we bring your ambitions, the right education, and a clear plan together.', 'From choosing your course to preparing for IELTS or PTE, from university applications to your first day abroad — we’re by your side through it all.'], 'image' => 'assets/home/Student-Visa-Consultant-2.png', 'image_position' => 'right', 'button_text' => 'Get to know Vihaan', 'button_url' => '/about-us']),
+    $block('intro', ['eyebrow' => 'MORE THAN JUST COUNSELLING', 'heading' => 'A big future. A personal approach.', 'subheading' => 'Your trusted study abroad consultant in Gandhinagar.', 'paragraphs' => ['Studying abroad is a big step. We make it feel a little simpler. At Vihaan Overseas, we bring your ambitions, the right education, and a clear plan together.', 'From choosing your course to preparing for IELTS or PTE, from university applications to your first day abroad — we’re by your side through it all.'], 'image' => 'assets/home/hero/student-consultant-intro.png', 'image_position' => 'right', 'button_text' => 'Get to know Vihaan', 'button_url' => '/about-us']),
     $block('destinations', ['eyebrow' => 'A WORLD WAITING FOR YOU', 'heading' => 'Where will your ambition take you?', 'description' => 'World-class education. New perspectives. Find the place you’ll call your next chapter.', 'items' => $countryCards]),
     $consultation('Your next chapter starts with hello.'), $stats,
     $block('home_services', ['eyebrow' => 'EVERY STEP, TAKEN CARE OF', 'heading' => 'Comprehensive Study Abroad Services', 'heading_accent' => 'Study Abroad Services', 'description' => 'There’s a lot that goes into going abroad. That’s why we’re here for more than the application.', 'items' => require __DIR__.'/home-services.php']),
-    $block('coaching', ['eyebrow' => 'PREPARE HERE. GO ANYWHERE.', 'heading' => 'Your dream score. Our shared goal.', 'description' => 'Build the skills and confidence for your next step with IELTS & PTE coaching in Gandhinagar.', 'image' => 'assets/home/Vihaan-IELTS-and-PTE-Coaching.webp', 'button_text' => 'Find your coaching programme', 'button_url' => '/coaching', 'courses' => [
+    $block('coaching', ['eyebrow' => 'PREPARE HERE. GO ANYWHERE.', 'heading' => 'Your dream score. Our shared goal.', 'description' => 'Build the skills and confidence for your next step with IELTS & PTE coaching in Gandhinagar.', 'image' => 'assets/home/hero/coaching-section.png', 'button_text' => 'Find your coaching programme', 'button_url' => '/coaching', 'courses' => [
         ['title' => 'IELTS, made clearer.', 'items' => ['Weekly mock tests', 'One-to-one practice', 'Progress check reports', 'Experienced mentors']],
         ['title' => 'PTE, with a plan.', 'items' => ['Structured preparation', 'Latest practice materials', 'Interactive lectures', 'Personalised feedback']],
     ]]), $reviews,

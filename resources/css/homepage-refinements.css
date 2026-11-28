@@ -42,6 +42,7 @@
 @media (max-width: 760px) {
     .vo-homepage .vo-country-review-layout { grid-template-columns: 1fr; gap: 24px; }
     .vo-homepage .vo-country-review-summary { align-items: center; text-align: center; }
+    .vo-homepage .vo-country-review-summary img { object-position: center; }
     .vo-homepage .vo-country-review-card { height: 350px; }
 }
 @media (max-width: 640px) {
