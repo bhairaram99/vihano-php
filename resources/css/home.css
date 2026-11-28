@@ -219,7 +219,7 @@ html:has(.vo-home) { scroll-behavior: smooth; scroll-padding-top: 100px; }
 .vo-footer-main h3 { color: white; font-size: 16.5px; font-weight: 800; margin-bottom: 22px; letter-spacing: .4px; }
 .vo-footer-main a:not(.vo-footer-brand > a:first-child) { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.7; margin-block: 10px; color: #d7e8ee; }
 .vo-home .vo-footer .vo-footer-main a:hover, .vo-home .vo-footer .vo-footer-main a:focus-visible { color: #EA0030; }
-.vo-footer-brand > a:first-child { display: inline-block; background: #fff; border-radius: 12px; line-height: 0; }
+.vo-footer-brand > a:first-child { display: inline-block; line-height: 0; }
 .vo-footer-brand img { width: 210px; height: 62px; object-fit: contain; object-position: left center; }
 .vo-footer-brand > p { font-size: 14.5px; font-weight: 550; color: white; margin-block: 14px 17px; }
 .vo-footer-brand address { font-size: 14px; font-weight: 450; color: #d4e3e8; font-style: normal; line-height: 1.85; max-width: 270px; }

@@ -37,7 +37,14 @@ class HomepageTest extends TestCase
 
     public function test_homepage_has_four_image_only_pathways_and_the_correct_service_assets(): void
     {
-        $response = $this->get('/')->assertOk()->assertSee('assets/home/Knowledge-Centre-min.png')
+        $response = $this->get('/')->assertOk()
+            ->assertSee('assets/home/hero/pathway-study-abroad.png')
+            ->assertSee('assets/home/hero/pathway-coaching.png')
+            ->assertSee('assets/home/hero/pathway-knowledge-centre.png')
+            ->assertSee('assets/home/hero/pathway-career-guidance.png')
+            ->assertSee('assets/home/hero/student-consultant-intro.png')
+            ->assertSee('assets/home/hero/coaching-section.png')
+            ->assertSee('assets/vihaan-logo-footer.png')
             ->assertSee('vc-contact-grid')->assertSee('vo-country-review-list');
         $dom = new \DOMDocument;
         @$dom->loadHTML($response->getContent());

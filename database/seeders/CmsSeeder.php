@@ -59,7 +59,7 @@ class CmsSeeder extends Seeder
             ['group' => 'general', 'key' => 'site_tagline', 'value' => 'Your Flyover Friend For Study Abroad Journey', 'type' => 'text'],
             ['group' => 'general', 'key' => 'founded_year', 'value' => '2013', 'type' => 'text'],
             ['group' => 'general', 'key' => 'site_logo', 'value' => 'assets/Vihaan-Overseas-Logo___Secondary-scaled.png', 'type' => 'image'],
-            ['group' => 'general', 'key' => 'site_logo_white', 'value' => 'assets/vihaan-logo-white.png', 'type' => 'image'],
+            ['group' => 'general', 'key' => 'site_logo_white', 'value' => 'assets/vihaan-logo-footer.png', 'type' => 'image'],
             ['group' => 'general', 'key' => 'site_favicon', 'value' => 'assets/Vihaan-Overseas-New-Logo.jpg', 'type' => 'image'],
             ['group' => 'general', 'key' => 'founder_name', 'value' => 'Dipalkumar Chavelikar', 'type' => 'text'],
             ['group' => 'general', 'key' => 'founder_title', 'value' => 'Founder - Vihaan Overseas Pvt. Ltd.', 'type' => 'text'],
