@@ -28,7 +28,7 @@ class HeroPathwaysSeeder extends Seeder
                 foreach ($content['blocks'] as &$block) {
                     if ($block['type'] === 'pathways' && !empty($block['data']['items'])) {
                         foreach ($block['data']['items'] as &$item) {
-                            $url = $item['url'] ?? '';
+                            $url = '/' . trim((string) ($item['url'] ?? ''), '/');
                             if (isset($pathwayImages[$url])) {
                                 $item['image'] = $pathwayImages[$url];
                             }
