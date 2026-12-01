@@ -1,10 +1,10 @@
-<div class="vo-topbar"><div class="vo-container vo-topbar-inner">
+<div class="vo-topbar" x-ref="topbar"><div class="vo-container vo-topbar-inner">
     <div class="vo-booking-bar"><a href="{{ \App\Services\Website::url($site['nav_cta_url'] ?? '/contact-us') }}"><span class="vo-trophy" aria-hidden="true">🏆</span>{{ $site['counselling_label'] ?? '' }}</a>
         @foreach(['contact_phone_1', 'contact_phone_2'] as $key)<a href="tel:{{ preg_replace('/[^+0-9]/', '', $site[$key] ?? '') }}"><x-home-icon name="phone" />{{ $site[$key] ?? '' }}</a>@endforeach
     </div>
     <div class="vo-socials">@foreach(['instagram', 'facebook', 'youtube', 'linkedin'] as $network)@if(!empty($site[$network.'_url']))<a href="{{ \App\Services\Website::url($site[$network.'_url']) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ucfirst($network) }}"><x-social-icon :name="$network" /></a>@endif @endforeach</div>
 </div></div>
-<header class="vo-header vo-site-header"><div class="vo-container vo-header-inner">
+<header class="vo-header vo-site-header" :class="{ 'vo-header-hidden': navHidden }"><div class="vo-container vo-header-inner">
     <a href="{{ route('home') }}" aria-label="{{ $site['site_name'] ?? 'Vihaan Overseas' }} home" class="vo-logo"><img src="{{ \App\Services\Website::image($site['site_logo'] ?? '') }}" alt="{{ $site['site_name'] ?? '' }}" width="240" height="70"></a>
     <nav class="vo-nav" aria-label="Main navigation">
     @foreach($headerItems as $item)

@@ -19,9 +19,6 @@ class HomepageVisualsRefreshSeeder extends Seeder
             if ($page && isset($page->content_json['blocks'])) {
                 $content = $page->content_json;
                 foreach ($content['blocks'] as &$block) {
-                    if ($block['type'] === 'intro') {
-                        $block['data']['image'] = 'assets/home/hero/student-consultant-intro.png';
-                    }
                     if ($block['type'] === 'coaching') {
                         $block['data']['image'] = 'assets/home/hero/coaching-section.png';
                     }

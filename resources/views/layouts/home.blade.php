@@ -23,7 +23,36 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @if(!empty($meta['schema_json']))<script type="application/ld+json">{!! $meta['schema_json'] !!}</script>@endif
 </head>
-<body class="vo-home" x-data="{ mobileOpen: false, searchOpen: false }" @keydown.escape.window="mobileOpen = false; searchOpen = false">
+<body class="vo-home" x-data="{
+    mobileOpen: false,
+    searchOpen: false,
+    navHidden: false,
+    lastY: 0,
+    topbarH: 41,
+    init() {
+        this.lastY = window.scrollY || 0;
+        this.syncTopbar();
+    },
+    syncTopbar() {
+        if (this.$refs.topbar) this.topbarH = this.$refs.topbar.offsetHeight;
+    },
+    onScroll() {
+        const y = window.scrollY || 0;
+        if (this.mobileOpen || this.searchOpen) {
+            this.navHidden = false;
+            this.lastY = y;
+            return;
+        }
+        if (y <= 20) {
+            this.navHidden = false;
+        } else if (y > this.lastY + 6 && y > 90) {
+            this.navHidden = true;
+        } else if (y < this.lastY - 6) {
+            this.navHidden = false;
+        }
+        this.lastY = y;
+    }
+}" :style="`--vo-topbar-h: ${topbarH}px`" @scroll.window.passive="onScroll()" @resize.window.passive="syncTopbar()" @keydown.escape.window="mobileOpen = false; searchOpen = false">
     <a class="vo-skip" href="#main-content">Skip to content</a>
     @include('website.header')
     <main id="main-content">
@@ -38,6 +67,10 @@
         @yield('content')
     </main>
     @include('website.footer')
-    @if(!empty($site['whatsapp_number']))<a class="vo-whatsapp" href="https://wa.me/{{ preg_replace('/\D/', '', $site['whatsapp_number']) }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vihaan Overseas on WhatsApp"><x-home-icon name="chat" /></a>@endif
+    @php($callNumber = preg_replace('/[^+0-9]/', '', $site['contact_phone_1'] ?? '+919898487038') ?: '+919898487038')
+    <div class="vo-floating-actions">
+        <a class="vo-call-fab" href="tel:{{ $callNumber }}" aria-label="Call Vihaan Overseas on {{ $site['contact_phone_1'] ?? '+91 9898487038' }}" title="Call {{ $site['contact_phone_1'] ?? '+91 9898487038' }}"><x-home-icon name="phone" /></a>
+        @if(!empty($site['whatsapp_number']))<a class="vo-whatsapp" href="https://wa.me/{{ preg_replace('/\D/', '', $site['whatsapp_number']) }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vihaan Overseas on WhatsApp" title="Chat on WhatsApp"><x-home-icon name="chat" /></a>@endif
+    </div>
 </body>
 </html>

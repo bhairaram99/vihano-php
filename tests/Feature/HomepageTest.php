@@ -42,9 +42,12 @@ class HomepageTest extends TestCase
             ->assertSee('assets/home/hero/pathway-coaching.png')
             ->assertSee('assets/home/hero/pathway-knowledge-centre.png')
             ->assertSee('assets/home/hero/pathway-career-guidance.png')
-            ->assertSee('assets/home/hero/student-consultant-intro.png')
+            ->assertSee('assets/home/Student-Visa-Consultant-2.png')
             ->assertSee('assets/home/hero/coaching-section.png')
             ->assertSee('assets/vihaan-logo-footer.png')
+            ->assertSee('href="tel:+919898487038"', false)
+            ->assertSee('vo-call-fab')
+            ->assertSee('vo-header-hidden')
             ->assertSee('vc-contact-grid')->assertSee('vo-country-review-list');
         $dom = new \DOMDocument;
         @$dom->loadHTML($response->getContent());
