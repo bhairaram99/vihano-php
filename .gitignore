@@ -19,7 +19,8 @@
 /tmp/
 /storage/*.key
 /storage/pail
-/vendor
+vendor/**/*.exe
+vendor/**/*.bat
 Homestead.json
 Homestead.yaml
 Thumbs.db
