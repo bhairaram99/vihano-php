@@ -21,6 +21,8 @@
 /storage/pail
 vendor/**/*.exe
 vendor/**/*.bat
+vendor/**/*.stub
+vendor/**/Lock.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
