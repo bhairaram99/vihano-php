@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Schema::defaultStringLength(191);
+
         \Illuminate\Support\Facades\View::composer(['layouts.home', 'pages.managed'], function ($view) {
             if (!array_key_exists('site', $view->getData())) {
                 $view->with(\App\Services\Website::viewData());
