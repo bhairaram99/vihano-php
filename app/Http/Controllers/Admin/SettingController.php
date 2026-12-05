@@ -18,7 +18,7 @@ class SettingController extends Controller
     public function update(Request $request)
     {
         $rules = [];
-        foreach (SiteSetting::where('group', '!=', 'system')->get() as $setting) {
+        foreach (SiteSetting::whereNotIn('group', ['system', 'scripts'])->get() as $setting) {
             $rules[$setting->key] = ['sometimes', 'nullable', 'string', 'max:20000'];
             if (str_ends_with($setting->key, '_url')) {
                 $rules[$setting->key][] = function ($attribute, $value, $fail) {

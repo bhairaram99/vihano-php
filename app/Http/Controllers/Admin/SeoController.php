@@ -19,6 +19,9 @@ class SeoController extends Controller
         $robotsTxt = SiteSetting::get('robots_txt_content');
         $googleVerification = SiteSetting::get('google_site_verification');
         $bingVerification = SiteSetting::get('bing_site_verification');
+        $headScripts = SiteSetting::get('head_scripts');
+        $bodyScripts = SiteSetting::get('body_scripts');
+        $thankYouScripts = SiteSetting::get('thank_you_scripts');
 
         $issues = SeoService::runDiagnostics();
 
@@ -29,6 +32,9 @@ class SeoController extends Controller
             'robotsTxt',
             'googleVerification',
             'bingVerification',
+            'headScripts',
+            'bodyScripts',
+            'thankYouScripts',
             'issues'
         ));
     }
@@ -42,15 +48,22 @@ class SeoController extends Controller
             'robots_txt_content' => 'required|string',
             'google_site_verification' => 'nullable|string|max:255',
             'bing_site_verification' => 'nullable|string|max:255',
+            'head_scripts' => 'nullable|string|max:50000',
+            'body_scripts' => 'nullable|string|max:50000',
+            'thank_you_scripts' => 'nullable|string|max:50000',
         ]);
 
         foreach ($validated as $key => $val) {
-            SiteSetting::set($key, $val, 'seo');
+            if (in_array($key, ['head_scripts', 'body_scripts', 'thank_you_scripts'], true)) {
+                SiteSetting::set($key, $val ?? '', 'scripts', 'textarea');
+            } else {
+                SiteSetting::set($key, $val, 'seo');
+            }
         }
 
-        AuditLog::record('seo_settings_updated', 'Updated site-wide SEO defaults and robots.txt configuration.');
+        AuditLog::record('seo_settings_updated', 'Updated site-wide SEO defaults, tracking scripts, and robots.txt configuration.');
 
-        return back()->with('success', 'Global SEO settings and robots.txt updated successfully.');
+        return back()->with('success', 'Global SEO settings, tracking scripts, and robots.txt updated successfully.');
     }
 
     public function diagnostics()

@@ -22,6 +22,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @if(!empty($meta['schema_json']))<script type="application/ld+json">{!! $meta['schema_json'] !!}</script>@endif
+    @if(!empty($site['head_scripts'])){!! $site['head_scripts'] !!}@endif
+    @if(($page->slug ?? '') === 'thank-you' && !empty($site['thank_you_scripts'])){!! $site['thank_you_scripts'] !!}@endif
 </head>
 <body class="vo-home" x-data="{
     mobileOpen: false,
@@ -53,6 +55,7 @@
         this.lastY = y;
     }
 }" :style="`--vo-topbar-h: ${topbarH}px`" @scroll.window.passive="onScroll()" @resize.window.passive="syncTopbar()" @keydown.escape.window="mobileOpen = false; searchOpen = false">
+    @if(!empty($site['body_scripts'])){!! $site['body_scripts'] !!}@endif
     <a class="vo-skip" href="#main-content">Skip to content</a>
     @include('website.header')
     <main id="main-content">
@@ -72,5 +75,23 @@
         <a class="vo-call-fab" href="tel:{{ $callNumber }}" aria-label="Call Vihaan Overseas on {{ $site['contact_phone_1'] ?? '+91 9898487038' }}" title="Call {{ $site['contact_phone_1'] ?? '+91 9898487038' }}"><x-home-icon name="phone" /></a>
         @if(!empty($site['whatsapp_number']))<a class="vo-whatsapp" href="https://wa.me/{{ preg_replace('/\D/', '', $site['whatsapp_number']) }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Vihaan Overseas on WhatsApp" title="Chat on WhatsApp"><x-home-icon name="chat" /></a>@endif
     </div>
+    <script>
+        (function () {
+            window.dataLayer = window.dataLayer || [];
+            @if(session('inquiry_submitted'))
+                window.dataLayer.push({ event: 'form_submit_success', page_path: '/thank-you' });
+            @endif
+            document.addEventListener('click', function (e) {
+                var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!link) return;
+                var href = link.getAttribute('href') || '';
+                if (href.indexOf('tel:') === 0) {
+                    window.dataLayer.push({ event: 'call_click', phone_number: href.slice(4), link_url: href });
+                } else if (href.indexOf('wa.me/') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+                    window.dataLayer.push({ event: 'whatsapp_click', link_url: href });
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

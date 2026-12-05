@@ -199,11 +199,18 @@ class CmsWebsiteTest extends TestCase
             'captcha' => 'xyz89', // case insensitive match
         ]);
 
+        $response->assertRedirect(url('/thank-you'));
         $response->assertSessionHas('success');
+        $response->assertSessionHas('inquiry_submitted', true);
         $this->assertDatabaseHas('inquiries', [
             'email' => 'bhairav@example.com',
             'preferred_country' => 'Canada',
         ]);
+
+        $this->get('/thank-you')
+            ->assertOk()
+            ->assertSee('Thank You for Reaching Out')
+            ->assertSee('form_submit_success');
     }
 
     public function test_inquiry_submission_fails_with_invalid_captcha(): void
