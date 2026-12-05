@@ -102,6 +102,48 @@
             </div>
         </div>
 
+        <!-- Google Analytics, Tag Manager & Conversion Tracking Scripts -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-base font-bold text-slate-900">Google Analytics, Tag Manager &amp; Tracking Scripts</h2>
+                <p class="text-xs text-slate-500 mt-1">Paste your Google Tag (GA4 / GTM), Meta Pixel, or Ads conversion scripts here. Only rendered on public website pages (excluded from /admin).</p>
+            </div>
+
+            <div class="p-3 bg-sky-50 rounded-xl border border-sky-200 text-sky-900 text-xs space-y-1">
+                <div><strong>Automatic <code>dataLayer</code> Events Enabled:</strong></div>
+                <div>• <code>form_submit_success</code> — fires when a visitor lands on <code>/thank-you</code> after submitting the enquiry form.</div>
+                <div>• <code>call_click</code> — fires when a visitor clicks any phone number link (<code>tel:</code>).</div>
+                <div>• <code>whatsapp_click</code> — fires when a visitor clicks any WhatsApp chat button.</div>
+            </div>
+
+            <div>
+                <label for="head_scripts" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Header Tracking Scripts (injected in &lt;head&gt; on all public pages)</label>
+                <textarea name="head_scripts"
+                          id="head_scripts"
+                          rows="6"
+                          placeholder="Paste <script async src=&quot;https://www.googletagmanager.com/...&quot;></script> and gtag/GTM snippet here"
+                          class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono bg-slate-950 text-slate-200 focus:border-sky-500 outline-none">{{ old('head_scripts', $headScripts) }}</textarea>
+            </div>
+
+            <div>
+                <label for="body_scripts" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Body Scripts (injected immediately after &lt;body&gt; on all public pages)</label>
+                <textarea name="body_scripts"
+                          id="body_scripts"
+                          rows="4"
+                          placeholder="Optional GTM <noscript> iframe or body tracking snippet"
+                          class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono bg-slate-950 text-slate-200 focus:border-sky-500 outline-none">{{ old('body_scripts', $bodyScripts) }}</textarea>
+            </div>
+
+            <div>
+                <label for="thank_you_scripts" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Thank You Page Conversion Scripts (injected in &lt;head&gt; on /thank-you only)</label>
+                <textarea name="thank_you_scripts"
+                          id="thank_you_scripts"
+                          rows="4"
+                          placeholder="Optional Google Ads conversion event snippet (e.g. gtag('event', 'conversion', ...)) that runs only on /thank-you"
+                          class="w-full p-4 rounded-xl border border-slate-200 text-xs font-mono bg-slate-950 text-slate-200 focus:border-sky-500 outline-none">{{ old('thank_you_scripts', $thankYouScripts) }}</textarea>
+            </div>
+        </div>
+
         <div class="flex justify-end">
             <button type="submit" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-8 rounded-xl text-xs shadow-md shadow-sky-600/30 transition-all">
                 Save Global SEO Configuration

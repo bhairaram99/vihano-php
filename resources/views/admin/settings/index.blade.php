@@ -5,7 +5,7 @@
 <div class="space-y-6">
     <div class="vo-admin-help">These settings supply the public header, footer, contact information, social links, statistics, and branding. Changes apply immediately. Page text and photos are managed under Pages → Edit Website Content.</div>
     <form action="{{ route('admin.settings.update') }}" method="post" class="space-y-6">@csrf
-    @foreach($settings->toBase()->except(['system']) as $group => $items)
+    @foreach($settings->toBase()->except(['system', 'scripts']) as $group => $items)
         <details class="bg-white rounded-xl border border-slate-200 p-6" @if($loop->first) open @endif><summary class="font-bold cursor-pointer">{{ ucfirst(str_replace('_', ' ', $group)) }}</summary><div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
         @foreach($items as $setting)
             <label class="block text-xs font-semibold text-slate-600">{{ ucfirst(str_replace('_', ' ', $setting->key)) }}

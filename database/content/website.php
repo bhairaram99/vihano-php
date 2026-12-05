@@ -50,8 +50,8 @@ $faqItems = [
     ['question' => 'When should I start planning my study abroad journey?', 'answer' => 'Ideally, begin around a year before your intended intake to allow time for research, language tests, applications, and visa preparation. If your intake is sooner, speak to us about your timeline.'],
 ];
 $pages = [];
-$add = function ($slug, $title, $blocks, $extra = []) use (&$pages) {
-    $pages[$slug] = ['title' => $title, 'content' => array_merge(['blocks' => $blocks], $extra)];
+$add = function ($slug, $title, $blocks, $extra = [], $seo = []) use (&$pages) {
+    $pages[$slug] = ['title' => $title, 'content' => array_merge(['blocks' => $blocks], $extra), 'seo' => $seo];
 };
 $add('home', 'Home', [
     $block('hero', ['eyebrow' => 'YOUR FUTURE, WITHOUT BORDERS', 'heading' => "Go beyond\nthe dreams.", 'description' => 'Big dreams deserve the right direction. Your journey from Gandhinagar to the world starts here.', 'image' => 'assets/home/Slider-BG.jpg', 'button_text' => 'Begin your journey', 'button_url' => '/contact-us#consultation-form', 'trust' => 'ICEF-accredited guidance. A little clarity. A world of possibilities.']),
@@ -147,6 +147,29 @@ foreach (['study-abroad-guide' => ['Study Abroad Guide', 'Start by identifying y
     $add('knowledge-center/'.$slug, $title, [$banner($title, 'A practical starting point for your study abroad planning.'), $block('features', ['heading' => 'Your planning checklist', 'items' => array_map(fn ($text, $i) => ['title' => 'Step '.($i + 1), 'description' => $text], $resource, array_keys($resource))]), $consultation()]);
 }
 $add('contact-us', 'Contact Us', [$banner('Your next chapter starts with hello.', 'Visit us in Gandhinagar or get in touch with our team.'), $block('contact', ['heading' => 'Let’s talk about your plans.']), $consultation()]);
+$add('thank-you', 'Thank You', [
+    $banner('Thank You for Reaching Out', 'Your consultation request has been received. One of our counsellors will contact you shortly.', 'ENQUIRY RECEIVED'),
+    $block('features', [
+        'heading' => 'What Happens Next',
+        'items' => [
+            ['title' => 'Profile Review', 'description' => 'Our admissions team reviews your preferred destination, academic background, and intake timeline.'],
+            ['title' => 'Counsellor Call', 'description' => 'A dedicated study-abroad counsellor contacts you on your phone or email to guide your next steps.'],
+            ['title' => 'Personalised Plan', 'description' => 'Receive tailored university options, IELTS/PTE coaching advice, and a clear document checklist.'],
+        ],
+    ]),
+    $block('cta', [
+        'heading' => 'Explore Study Destinations While You Wait',
+        'description' => 'Discover top universities, tuition details, and scholarship guides.',
+        'button_text' => 'Explore Study Destinations',
+        'button_url' => '/study-abroad',
+    ]),
+], [], [
+    'seo_title' => 'Thank You | Vihaan Overseas',
+    'meta_description' => 'Thank you for submitting your study abroad consultation request with Vihaan Overseas.',
+    'robots_index' => false,
+    'robots_follow' => true,
+    'sitemap_include' => false,
+]);
 $pages = array_replace($pages, require __DIR__.'/countries.php');
 return ['pages' => $pages, 'menu' => [
     ['title' => 'About Us', 'url' => '/about-us'],

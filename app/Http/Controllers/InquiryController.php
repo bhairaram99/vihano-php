@@ -72,9 +72,12 @@ class InquiryController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Thank you, ' . $inquiry->name . '! Your consultation request has been received. Our counselor will contact you shortly.',
+                'redirect' => url('/thank-you'),
             ]);
         }
 
-        return back()->with('success', 'Thank you! Your consultation request has been received. Our counselor will reach out to you shortly.');
+        return redirect('/thank-you')
+            ->with('success', 'Thank you! Your consultation request has been received. Our counselor will reach out to you shortly.')
+            ->with('inquiry_submitted', true);
     }
 }

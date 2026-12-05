@@ -32,10 +32,13 @@ class WebsiteContentSeeder extends Seeder
                     }
                     $page->update(['template' => 'managed', 'content_json' => array_merge($page->content_json ?? [], $definitionPage['content'])]);
                 }
+                $seoDefaults = $definitionPage['seo'] ?? [];
                 $page->seo()->firstOrCreate([], [
-                    'seo_title' => $definitionPage['title'].' | Vihaan Overseas',
-                    'meta_description' => $definitionPage['title'].' with personal guidance from Vihaan Overseas, Gandhinagar.',
-                    'robots_index' => true, 'robots_follow' => true, 'sitemap_include' => true,
+                    'seo_title' => $seoDefaults['seo_title'] ?? ($definitionPage['title'].' | Vihaan Overseas'),
+                    'meta_description' => $seoDefaults['meta_description'] ?? ($definitionPage['title'].' with personal guidance from Vihaan Overseas, Gandhinagar.'),
+                    'robots_index' => $seoDefaults['robots_index'] ?? true,
+                    'robots_follow' => $seoDefaults['robots_follow'] ?? true,
+                    'sitemap_include' => $seoDefaults['sitemap_include'] ?? true,
                 ]);
             }
 
@@ -44,10 +47,12 @@ class WebsiteContentSeeder extends Seeder
                 'contact' => ['contact_phone_1' => '+91 9898487038', 'contact_phone_2' => '+91 9898487058', 'contact_email' => 'info@vihaanoverseas.com', 'contact_address' => 'A-314, Pramukh Arcade, Nr. Reliance Cross Road, Kudasan, Gandhinagar - 382421, Gujarat, India', 'whatsapp_number' => '919898487038'],
                 'social' => ['stat_visa_approvals' => '5200+', 'stat_years_experience' => '10+', 'stat_students_counseled' => '14200+', 'stat_success_rate' => '97%', 'stat_universities' => '760+', 'stat_students_enrolled' => '7400+', 'google_reviews_count' => '741 Google reviews', 'google_rating' => '4.9', 'google_reviews_url' => 'https://www.google.com/maps/search/?api=1&query=Vihaan+Overseas+Gandhinagar', 'instagram_url' => 'https://instagram.com/vihaanoverseas', 'facebook_url' => 'https://facebook.com/vihaanoverseas', 'youtube_url' => 'https://youtube.com/@vihaanoverseas', 'linkedin_url' => 'https://linkedin.com/company/vihaanoverseas'],
                 'appearance' => ['nav_cta_text' => 'Inquire now', 'nav_cta_url' => '/contact-us#consultation-form', 'menu_image' => 'assets/home/Countries-megamenu-vihaan.png', 'counselling_label' => 'Book Your Free Counselling'],
+                'scripts' => ['head_scripts' => '', 'body_scripts' => '', 'thank_you_scripts' => ''],
             ];
             foreach ($defaults as $group => $settings) {
+                $type = $group === 'scripts' ? 'textarea' : 'text';
                 foreach ($settings as $key => $value) {
-                    SiteSetting::firstOrCreate(['key' => $key], compact('group', 'value') + ['type' => 'text']);
+                    SiteSetting::firstOrCreate(['key' => $key], compact('group', 'value', 'type'));
                 }
             }
             foreach (['footer_destinations' => 'Study Abroad', 'footer_quick_links' => 'Quick Links', 'footer_services' => 'Services'] as $location => $heading) {
