@@ -16,10 +16,10 @@ class HeroPathwaysSeeder extends Seeder
             }
 
             $pathwayImages = [
-                '/study-abroad' => 'assets/home/hero/pathway-study-abroad.png',
-                '/coaching' => 'assets/home/hero/pathway-coaching.png',
-                '/knowledge-center' => 'assets/home/hero/pathway-knowledge-centre.png',
-                '/services/career-counseling' => 'assets/home/hero/pathway-career-guidance.png',
+                '/study-abroad' => 'assets/home/hero/pathway-study-abroad.webp',
+                '/coaching' => 'assets/home/hero/pathway-coaching.webp',
+                '/knowledge-center' => 'assets/home/hero/pathway-knowledge-centre.webp',
+                '/services/career-counseling' => 'assets/home/hero/pathway-career-guidance.webp',
             ];
 
             $page = Page::where('slug', 'home')->first();
@@ -56,12 +56,12 @@ class HeroPathwaysSeeder extends Seeder
             }
 
             $mediaAssets = [
-                ['name' => 'Hero Office Takeoff Wall (Perfected)', 'path' => 'assets/home/hero/hero1-perfected.png', 'alt' => 'Vihaan Overseas Pvt. Ltd. Ready For Takeoff'],
-                ['name' => 'Hero Career Counselling Session (Perfected)', 'path' => 'assets/home/hero/hero2-perfected.png', 'alt' => 'Vihaan Overseas career counseling session'],
-                ['name' => 'Pathway Card - Study Abroad', 'path' => 'assets/home/hero/pathway-study-abroad.png', 'alt' => 'Study abroad'],
-                ['name' => 'Pathway Card - Vihaan Coaching', 'path' => 'assets/home/hero/pathway-coaching.png', 'alt' => 'Vihaan coaching'],
-                ['name' => 'Pathway Card - Knowledge Centre', 'path' => 'assets/home/hero/pathway-knowledge-centre.png', 'alt' => 'Knowledge Center'],
-                ['name' => 'Pathway Card - Career Guidance', 'path' => 'assets/home/hero/pathway-career-guidance.png', 'alt' => 'Career guidance'],
+                ['name' => 'Hero Office Takeoff Wall (Perfected)', 'path' => 'assets/home/hero/hero1-perfected.webp', 'alt' => 'Vihaan Overseas Pvt. Ltd. Ready For Takeoff'],
+                ['name' => 'Hero Career Counselling Session (Perfected)', 'path' => 'assets/home/hero/hero2-perfected.webp', 'alt' => 'Vihaan Overseas career counseling session'],
+                ['name' => 'Pathway Card - Study Abroad', 'path' => 'assets/home/hero/pathway-study-abroad.webp', 'alt' => 'Study abroad'],
+                ['name' => 'Pathway Card - Vihaan Coaching', 'path' => 'assets/home/hero/pathway-coaching.webp', 'alt' => 'Vihaan coaching'],
+                ['name' => 'Pathway Card - Knowledge Centre', 'path' => 'assets/home/hero/pathway-knowledge-centre.webp', 'alt' => 'Knowledge Center'],
+                ['name' => 'Pathway Card - Career Guidance', 'path' => 'assets/home/hero/pathway-career-guidance.webp', 'alt' => 'Career guidance'],
             ];
 
             foreach ($mediaAssets as $asset) {

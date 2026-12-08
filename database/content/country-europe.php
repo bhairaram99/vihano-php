@@ -82,7 +82,7 @@ $ireland = [
 ];
 
 $finland = [
-    $hero('Finland', 'Achieve Your Academic Goals', "With Best Study\nin Finland Consultant\nin Gandhinagar", 'Let our consultants guide you through your educational path to study in Finland', 'assets/country/Study-in-Finland.png'),
+    $hero('Finland', 'Achieve Your Academic Goals', "With Best Study\nin Finland Consultant\nin Gandhinagar", 'Let our consultants guide you through your educational path to study in Finland', 'assets/country/Study-in-Finland.webp'),
     $block('country_intro', ['eyebrow' => 'Why study in Finland?', 'heading' => 'Study in Finland: Your Smart Study-Abroad Choice', 'paragraphs' => [
         'Studying in Finland presents a blend of academic excellence, innovation, and cultural richness. Renowned for its high-quality education system, Finnish universities offer a wide array of English-taught programs across disciplines like technology, business, and natural sciences.',
         "Finland's strong economy and progressive policies also create favorable conditions for post-graduation employment. International students often find part-time work opportunities during their studies and pathways to secure jobs in sectors aligned with their degrees.",

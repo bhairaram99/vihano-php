@@ -67,8 +67,8 @@
                            autocomplete="username"
                            required 
                            autofocus
-                           value="{{ old('email', 'admin@vihaanoverseas.com') }}" 
-                           placeholder="admin@vihaanoverseas.com"
+                           value="{{ old('email') }}" 
+                           placeholder="name@example.com"
                            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none transition-all placeholder:text-slate-600">
                 </div>
 

@@ -20,7 +20,7 @@ class HomepageRefinementsSeeder extends Seeder
             foreach ($content['blocks'] as &$block) {
                 if ($block['type'] === 'pathways') {
                     foreach ($block['data']['items'] as &$item) {
-                        if (($item['url'] ?? '') === '/knowledge-center') $item['image'] = 'assets/home/hero/pathway-knowledge-centre.png';
+                        if (($item['url'] ?? '') === '/knowledge-center') $item['image'] = 'assets/home/hero/pathway-knowledge-centre.webp';
                     }
                     unset($item);
                 }

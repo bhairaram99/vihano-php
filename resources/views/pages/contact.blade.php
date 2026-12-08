@@ -75,8 +75,9 @@
                         </div>
                         <div>
                             <div class="font-bold text-sm text-slate-900">Office Working Hours</div>
-                            <div class="text-xs sm:text-sm text-slate-600 mt-1">
-                                Monday to Saturday: 10:00 AM – 7:00 PM (Sunday Closed)
+                            <div class="text-xs sm:text-sm text-slate-600 mt-1 space-y-0.5">
+                                <div>Monday to Friday: 10:00 AM – 7:00 PM</div>
+                                <div>Saturday: 10:00 AM – 4:00 PM (Sunday Closed)</div>
                             </div>
                         </div>
                     </div>
