@@ -71,7 +71,7 @@ class InquiryController extends Controller
         ]);
 
         // 6. Send email notification
-        $recipient = config('mail.from.address');
+        $recipient = config('mail.notification_address') ?: config('mail.from.address');
         if (!empty($recipient)) {
             try {
                 $body = implode("\n", [

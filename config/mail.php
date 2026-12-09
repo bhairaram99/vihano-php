@@ -119,4 +119,6 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    'notification_address' => env('MAIL_NOTIFICATION_ADDRESS', env('MAIL_FROM_ADDRESS')),
+
 ];
