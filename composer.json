@@ -9,8 +9,8 @@
         "php": "^8.2",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
-        "symfony/brevo-mailer": "^8.1",
-        "symfony/http-client": "^8.1"
+        "symfony/brevo-mailer": "^7.0",
+        "symfony/http-client": "^7.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -75,6 +75,9 @@
         }
     },
     "config": {
+        "platform": {
+            "php": "8.3.37"
+        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,

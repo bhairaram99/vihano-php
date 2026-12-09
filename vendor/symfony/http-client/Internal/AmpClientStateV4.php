@@ -11,11 +11,8 @@
 
 namespace Symfony\Component\HttpClient\Internal;
 
-use Amp\ByteStream\ResourceStream;
-use Amp\Cancellation;
-use Amp\DeferredCancellation;
-use Amp\DeferredFuture;
-use Amp\Future;
+use Amp\CancellationToken;
+use Amp\Deferred;
 use Amp\Http\Client\Connection\ConnectionLimitingPool;
 use Amp\Http\Client\Connection\DefaultConnectionFactory;
 use Amp\Http\Client\InterceptedHttpClient;
@@ -25,14 +22,14 @@ use Amp\Http\Client\Request;
 use Amp\Http\Client\Response;
 use Amp\Http\Tunnel\Http1TunnelConnector;
 use Amp\Http\Tunnel\Https1TunnelConnector;
+use Amp\Promise;
 use Amp\Socket\Certificate;
 use Amp\Socket\ClientTlsContext;
 use Amp\Socket\ConnectContext;
-use Amp\Socket\DnsSocketConnector;
-use Amp\Socket\InternetAddress;
-use Amp\Socket\Socket;
+use Amp\Socket\Connector;
+use Amp\Socket\DnsConnector;
 use Amp\Socket\SocketAddress;
-use Amp\Socket\SocketConnector;
+use Amp\Success;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -42,7 +39,7 @@ use Psr\Log\LoggerInterface;
  *
  * @internal
  */
-final class AmpClientState extends ClientState
+final class AmpClientStateV4 extends ClientState
 {
     public array $dnsCache = [];
     public int $responseCount = 0;
@@ -57,11 +54,14 @@ final class AmpClientState extends ClientState
         private int $maxPendingPushes,
         private ?LoggerInterface &$logger,
     ) {
-        $clientConfigurator ??= static fn (PooledHttpClient $client) => new InterceptedHttpClient($client, new RetryRequests(2), []);
+        $clientConfigurator ??= static fn (PooledHttpClient $client) => new InterceptedHttpClient($client, new RetryRequests(2));
         $this->clientConfigurator = $clientConfigurator(...);
     }
 
-    public function request(array $options, Request $request, DeferredCancellation $canceller, array &$info, \Closure $onProgress, &$handle): Response
+    /**
+     * @return Promise<Response>
+     */
+    public function request(array $options, Request $request, CancellationToken $cancellation, array &$info, \Closure $onProgress, &$handle): Promise
     {
         if ($options['proxy']) {
             if ($request->hasHeader('proxy-authorization')) {
@@ -80,6 +80,8 @@ final class AmpClientState extends ClientState
             }
         }
 
+        $request = clone $request;
+
         if ($request->hasHeader('proxy-authorization')) {
             $request->removeHeader('proxy-authorization');
         }
@@ -88,16 +90,23 @@ final class AmpClientState extends ClientState
             $info['peer_certificate_chain'] = [];
         }
 
-        $request->addEventListener(new AmpListener($info, $options['peer_fingerprint']['pin-sha256'] ?? [], $onProgress, $handle, $options['max_connect_duration'], $canceller));
-        $request->setPushHandler(fn ($request, $response) => $this->handlePush($request, $response, $options));
+        $request->addEventListener(new AmpListenerV4($info, $options['peer_fingerprint']['pin-sha256'] ?? [], $onProgress, $handle));
+        $request->setPushHandler(fn ($request, $response): Promise => $this->handlePush($request, $response, $options));
 
-        if (0 <= $bodySize = $request->hasHeader('content-length') ? (int) $request->getHeader('content-length') : $request->getBody()->getContentLength() ?? -1) {
-            $info['upload_content_length'] = ((1 + $info['upload_content_length']) ?? 1) - 1 + $bodySize;
-        }
+        ($request->hasHeader('content-length') ? new Success((int) $request->getHeader('content-length')) : $request->getBody()->getBodyLength())
+            ->onResolve(static function ($e, $bodySize) use (&$info) {
+                if (null !== $bodySize && 0 <= $bodySize) {
+                    $info['upload_content_length'] = ((1 + $info['upload_content_length']) ?? 1) - 1 + $bodySize;
+                }
+            });
 
         [$client, $connector] = $this->getClient($options);
-        $response = $client->request($request, $canceller->getCancellation());
-        $handle = $connector->handle;
+        $response = $client->request($request, $cancellation);
+        $response->onResolve(static function ($e) use ($connector, &$handle) {
+            if (null === $e) {
+                $handle = $connector->handle;
+            }
+        });
 
         return $response;
     }
@@ -132,21 +141,23 @@ final class AmpClientState extends ClientState
         $options['capture_peer_cert_chain'] && $context = $context->withPeerCapturing();
         $options['crypto_method'] && $context = $context->withMinimumVersion($options['crypto_method']);
 
-        $connector = $handleConnector = new class implements SocketConnector {
-            public DnsSocketConnector $connector;
+        $connector = $handleConnector = new class implements Connector {
+            public DnsConnector $connector;
             public string $uri;
             /** @var resource|null */
             public $handle;
 
-            public function connect(SocketAddress|string $uri, ?ConnectContext $context = null, ?Cancellation $cancellation = null): Socket
+            public function connect(string $uri, ?ConnectContext $context = null, ?CancellationToken $token = null): Promise
             {
-                $socket = $this->connector->connect($this->uri ?? $uri, $context, $cancellation);
-                $this->handle = $socket instanceof ResourceStream ? $socket->getResource() : false;
+                $result = $this->connector->connect($this->uri ?? $uri, $context, $token);
+                $result->onResolve(function ($e, $socket) {
+                    $this->handle = $socket?->getResource();
+                });
 
-                return $socket;
+                return $result;
             }
         };
-        $connector->connector = new DnsSocketConnector(new AmpResolver($this->dnsCache));
+        $connector->connector = new DnsConnector(new AmpResolverV4($this->dnsCache));
 
         $context = (new ConnectContext())
             ->withTcpNoDelay()
@@ -162,7 +173,7 @@ final class AmpClientState extends ClientState
 
         if ($options['proxy']) {
             $proxyUrl = parse_url($options['proxy']['url']);
-            $proxySocket = new InternetAddress($proxyUrl['host'], $proxyUrl['port']);
+            $proxySocket = new SocketAddress($proxyUrl['host'], $proxyUrl['port']);
             $proxyHeaders = $options['proxy']['auth'] ? ['Proxy-Authorization' => $options['proxy']['auth']] : [];
 
             if ('ssl' === $proxyUrl['scheme']) {
@@ -179,9 +190,9 @@ final class AmpClientState extends ClientState
         return $this->clients[$key] = [($this->clientConfigurator)(new PooledHttpClient($pool)), $handleConnector];
     }
 
-    private function handlePush(Request $request, Future $response, array $options): void
+    private function handlePush(Request $request, Promise $response, array $options): Promise
     {
-        $deferred = new DeferredFuture();
+        $deferred = new Deferred();
         $authority = $request->getUri()->getAuthority();
 
         if ($this->maxPendingPushes <= \count($this->pushedResponses[$authority] ?? [])) {
@@ -199,6 +210,6 @@ final class AmpClientState extends ClientState
             'local_pk' => $options['local_pk'],
         ]];
 
-        $deferred->getFuture()->await();
+        return $deferred->promise();
     }
 }

@@ -25,8 +25,8 @@ use Symfony\Component\HttpClient\Chunk\InformationalChunk;
 use Symfony\Component\HttpClient\Exception\InvalidArgumentException;
 use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\HttpClientTrait;
-use Symfony\Component\HttpClient\Internal\AmpBody;
-use Symfony\Component\HttpClient\Internal\AmpClientState;
+use Symfony\Component\HttpClient\Internal\AmpBodyV5;
+use Symfony\Component\HttpClient\Internal\AmpClientStateV5;
 use Symfony\Component\HttpClient\Internal\Canary;
 use Symfony\Component\HttpClient\Internal\ClientState;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -39,7 +39,7 @@ use function Amp\Future\awaitFirst;
  *
  * @internal
  */
-final class AmpResponse implements ResponseInterface, StreamableInterface
+final class AmpResponseV5 implements ResponseInterface, StreamableInterface
 {
     use CommonResponseTrait;
     use TransportResponseTrait;
@@ -54,7 +54,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
      * @internal
      */
     public function __construct(
-        private AmpClientState $multi,
+        private AmpClientStateV5 $multi,
         Request $request,
         array $options,
         ?LoggerInterface $logger,
@@ -88,7 +88,6 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         $info['download_content_length'] = -1.0;
         $info['user_data'] = $options['user_data'];
         $info['max_duration'] = $options['max_duration'];
-        $info['max_connect_duration'] = $options['max_connect_duration'];
         $info['debug'] = '';
 
         $onProgress = $options['on_progress'] ?? static function () {};
@@ -167,7 +166,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
     }
 
     /**
-     * @param AmpClientState $multi
+     * @param AmpClientStateV5 $multi
      */
     private static function perform(ClientState $multi, ?array $responses = null): void
     {
@@ -187,7 +186,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
     }
 
     /**
-     * @param AmpClientState $multi
+     * @param AmpClientStateV5 $multi
      */
     private static function select(ClientState $multi, float $timeout): int
     {
@@ -211,7 +210,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         return 1;
     }
 
-    private static function generateResponse(Request $request, AmpClientState $multi, string $id, array &$info, array &$headers, DeferredCancellation $canceller, array &$options, \Closure $onProgress, &$handle, ?LoggerInterface $logger, float &$pauseExpiry): void
+    private static function generateResponse(Request $request, AmpClientStateV5 $multi, string $id, array &$info, array &$headers, DeferredCancellation $canceller, array &$options, \Closure $onProgress, &$handle, ?LoggerInterface $logger, float &$pauseExpiry): void
     {
         $request->setInformationalResponseHandler(static function (Response $response) use ($multi, $id, &$info, &$headers) {
             if (!isset($multi->openHandles[$id])) {
@@ -225,7 +224,6 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         });
 
         try {
-            /** @var Response $response */
             if (null === $response = self::getPushedResponse($request, $multi, $info, $headers, $canceller, $options, $logger)) {
                 $logger?->info(\sprintf('Request: "%s %s"', $info['http_method'], $info['url']));
 
@@ -292,14 +290,14 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
         }
     }
 
-    private static function followRedirects(Request $originRequest, AmpClientState $multi, array &$info, array &$headers, DeferredCancellation $canceller, array $options, \Closure $onProgress, &$handle, ?LoggerInterface $logger, float &$pauseExpiry): ?Response
+    private static function followRedirects(Request $originRequest, AmpClientStateV5 $multi, array &$info, array &$headers, DeferredCancellation $canceller, array $options, \Closure $onProgress, &$handle, ?LoggerInterface $logger, float &$pauseExpiry): ?Response
     {
         if (0 < $pause = $pauseExpiry - hrtime(true) / 1E9) {
             delay($pause, true, $canceller->getCancellation());
         }
 
-        $originRequest->setBody(new AmpBody($options['body'], $info, $onProgress));
-        $response = $multi->request($options, $originRequest, $canceller, $info, $onProgress, $handle);
+        $originRequest->setBody(new AmpBodyV5($options['body'], $info, $onProgress));
+        $response = $multi->request($options, $originRequest, $canceller->getCancellation(), $info, $onProgress, $handle);
         $previousUrl = null;
 
         while (true) {
@@ -365,7 +363,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
                     $request->setMethod($info['http_method']);
                 }
             } else {
-                $request->setBody(AmpBody::rewind($response->getRequest()->getBody()));
+                $request->setBody(AmpBodyV5::rewind($response->getRequest()->getBody()));
             }
 
             foreach ($originRequest->getHeaderPairs() as [$name, $value]) {
@@ -382,7 +380,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
                 delay($pause, true, $canceller->getCancellation());
             }
 
-            $response = $multi->request($options, $request, $canceller, $info, $onProgress, $handle);
+            $response = $multi->request($options, $request, $canceller->getCancellation(), $info, $onProgress, $handle);
             $info['redirect_time'] = microtime(true) - $info['start_time'];
         }
     }
@@ -413,7 +411,7 @@ final class AmpResponse implements ResponseInterface, StreamableInterface
     /**
      * Accepts pushed responses only if their headers related to authentication match the request.
      */
-    private static function getPushedResponse(Request $request, AmpClientState $multi, array &$info, array &$headers, DeferredCancellation $canceller, array $options, ?LoggerInterface $logger): ?Response
+    private static function getPushedResponse(Request $request, AmpClientStateV5 $multi, array &$info, array &$headers, DeferredCancellation $canceller, array $options, ?LoggerInterface $logger): ?Response
     {
         if ('' !== $options['body']) {
             return null;
