@@ -20,7 +20,7 @@ class HomepageVisualsRefreshSeeder extends Seeder
                 $content = $page->content_json;
                 foreach ($content['blocks'] as &$block) {
                     if ($block['type'] === 'coaching') {
-                        $block['data']['image'] = 'assets/home/hero/coaching-section.png';
+                        $block['data']['image'] = 'assets/home/hero/coaching-section.webp';
                     }
                 }
                 unset($block);
@@ -45,8 +45,8 @@ class HomepageVisualsRefreshSeeder extends Seeder
             SiteSetting::set('site_logo_white', 'assets/vihaan-logo-footer.png', 'general', 'image');
 
             $mediaAssets = [
-                ['name' => 'Student Consultant Intro Circle', 'path' => 'assets/home/hero/student-consultant-intro.png', 'alt' => 'Study abroad consultant in Gandhinagar'],
-                ['name' => 'Coaching Studio Classroom', 'path' => 'assets/home/hero/coaching-section.png', 'alt' => 'IELTS and PTE coaching classroom'],
+                ['name' => 'Student Consultant Intro Circle', 'path' => 'assets/home/hero/student-consultant-intro.webp', 'alt' => 'Study abroad consultant in Gandhinagar'],
+                ['name' => 'Coaching Studio Classroom', 'path' => 'assets/home/hero/coaching-section.webp', 'alt' => 'IELTS and PTE coaching classroom'],
                 ['name' => 'Vihaan Overseas Footer Logo (Transparent)', 'path' => 'assets/vihaan-logo-footer.png', 'alt' => 'Vihaan Overseas logo'],
             ];
 

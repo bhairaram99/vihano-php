@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Inquiry;
 use App\Services\CaptchaService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
@@ -67,6 +69,33 @@ class InquiryController extends Controller
             'ip_address' => $ip,
             'user_agent' => $request->userAgent(),
         ]);
+
+        // 6. Send email notification
+        $recipient = config('mail.from.address');
+        if (!empty($recipient)) {
+            try {
+                $body = implode("\n", [
+                    "New Inquiry Received:",
+                    "Name: {$inquiry->name}",
+                    "Email: {$inquiry->email}",
+                    "Phone: {$inquiry->phone}",
+                    "City: " . ($inquiry->city ?? 'N/A'),
+                    "Preferred Country: " . ($inquiry->preferred_country ?? 'N/A'),
+                    "Latest Education: " . ($inquiry->latest_education ?? 'N/A'),
+                    "Preferred Intake: " . ($inquiry->preferred_intake ?? 'N/A'),
+                    "Message: " . ($inquiry->message ?? 'N/A'),
+                    "Source Page: " . ($inquiry->source_page ?? 'N/A'),
+                ]);
+
+                Mail::raw($body, function ($mail) use ($recipient, $inquiry) {
+                    $mail->to($recipient)
+                        ->replyTo($inquiry->email, $inquiry->name)
+                        ->subject('New Consultation Inquiry from ' . $inquiry->name);
+                });
+            } catch (\Throwable $e) {
+                Log::error('Failed to send inquiry notification email: ' . $e->getMessage());
+            }
+        }
 
         if ($request->wantsJson()) {
             return response()->json([

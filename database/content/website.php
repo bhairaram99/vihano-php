@@ -56,16 +56,16 @@ $add = function ($slug, $title, $blocks, $extra = [], $seo = []) use (&$pages) {
 $add('home', 'Home', [
     $block('hero', ['eyebrow' => 'YOUR FUTURE, WITHOUT BORDERS', 'heading' => "Go beyond\nthe dreams.", 'description' => 'Big dreams deserve the right direction. Your journey from Gandhinagar to the world starts here.', 'image' => 'assets/home/Slider-BG.jpg', 'button_text' => 'Begin your journey', 'button_url' => '/contact-us#consultation-form', 'trust' => 'ICEF-accredited guidance. A little clarity. A world of possibilities.']),
     $block('pathways', ['items' => [
-        ['title' => 'Study abroad', 'url' => '/study-abroad', 'image' => 'assets/home/hero/pathway-study-abroad.png'],
-        ['title' => 'Vihaan coaching', 'url' => '/coaching', 'image' => 'assets/home/hero/pathway-coaching.png'],
-        ['title' => 'Knowledge Center', 'url' => '/knowledge-center', 'image' => 'assets/home/hero/pathway-knowledge-centre.png'],
-        ['title' => 'Career guidance', 'url' => '/services/career-counseling', 'image' => 'assets/home/hero/pathway-career-guidance.png'],
+        ['title' => 'Study abroad', 'url' => '/study-abroad', 'image' => 'assets/home/hero/pathway-study-abroad.webp'],
+        ['title' => 'Vihaan coaching', 'url' => '/coaching', 'image' => 'assets/home/hero/pathway-coaching.webp'],
+        ['title' => 'Knowledge Center', 'url' => '/knowledge-center', 'image' => 'assets/home/hero/pathway-knowledge-centre.webp'],
+        ['title' => 'Career guidance', 'url' => '/services/career-counseling', 'image' => 'assets/home/hero/pathway-career-guidance.webp'],
     ]]),
     $block('intro', ['eyebrow' => 'MORE THAN JUST COUNSELLING', 'heading' => 'A big future. A personal approach.', 'subheading' => 'Your trusted study abroad consultant in Gandhinagar.', 'paragraphs' => ['Studying abroad is a big step. We make it feel a little simpler. At Vihaan Overseas, we bring your ambitions, the right education, and a clear plan together.', 'From choosing your course to preparing for IELTS or PTE, from university applications to your first day abroad — we’re by your side through it all.'], 'image' => 'assets/home/Student-Visa-Consultant-2.png', 'image_position' => 'right', 'button_text' => 'Get to know Vihaan', 'button_url' => '/about-us']),
     $block('destinations', ['eyebrow' => 'A WORLD WAITING FOR YOU', 'heading' => 'Where will your ambition take you?', 'description' => 'World-class education. New perspectives. Find the place you’ll call your next chapter.', 'items' => $countryCards]),
     $consultation('Your next chapter starts with hello.'), $stats,
     $block('home_services', ['eyebrow' => 'EVERY STEP, TAKEN CARE OF', 'heading' => 'Comprehensive Study Abroad Services', 'heading_accent' => 'Study Abroad Services', 'description' => 'There’s a lot that goes into going abroad. That’s why we’re here for more than the application.', 'items' => require __DIR__.'/home-services.php']),
-    $block('coaching', ['eyebrow' => 'PREPARE HERE. GO ANYWHERE.', 'heading' => 'Your dream score. Our shared goal.', 'description' => 'Build the skills and confidence for your next step with IELTS & PTE coaching in Gandhinagar.', 'image' => 'assets/home/hero/coaching-section.png', 'button_text' => 'Find your coaching programme', 'button_url' => '/coaching', 'courses' => [
+    $block('coaching', ['eyebrow' => 'PREPARE HERE. GO ANYWHERE.', 'heading' => 'Your dream score. Our shared goal.', 'description' => 'Build the skills and confidence for your next step with IELTS & PTE coaching in Gandhinagar.', 'image' => 'assets/home/hero/coaching-section.webp', 'button_text' => 'Find your coaching programme', 'button_url' => '/coaching', 'courses' => [
         ['title' => 'IELTS, made clearer.', 'items' => ['Weekly mock tests', 'One-to-one practice', 'Progress check reports', 'Experienced mentors']],
         ['title' => 'PTE, with a plan.', 'items' => ['Structured preparation', 'Latest practice materials', 'Interactive lectures', 'Personalised feedback']],
     ]]), $reviews,
@@ -86,7 +86,7 @@ $add('about-us', 'About Us', [
         'In addition to overseas education consulting, Vihaan Overseas offers comprehensive IELTS and PTE preparation through experienced and qualified trainers. Our coaching programs are designed to help students achieve their target scores with confidence through structured learning, regular assessments, and personalized mentoring.',
         'We continuously stay informed about global education trends, immigration policies, scholarship opportunities, and changing admission requirements to provide students with accurate and up-to-date guidance. Our commitment to professionalism, integrity, and student success has made us a trusted name in overseas education consulting.',
         'At Vihaan Overseas Private Limited, we do more than process applications—we help shape futures. Whether you are planning to study in Canada, the United Kingdom, Australia, New Zealand, the United States, Europe, or other leading study destinations, our team is here to guide you every step of the way.',
-    ], 'closing' => 'Your Global Education Partner Since 2013.', 'badge_image' => 'assets/home/0010J00002C7xhOQAR_badge (1).png']),
+    ], 'closing' => 'Your Global Education Partner Since 2013.', 'badge_image' => 'assets/home/0010J00002C7xhOQAR_badge (1).webp']),
     $reviews,
     $block('founder', ['heading' => 'Meet the Founder', 'name' => 'Dipalkumar Chavelikar', 'role' => 'Founder - Vihaan Overseas Pvt. Ltd.', 'image' => 'assets/About/Dipalkumar-Chavelikar.png', 'paragraphs' => [
         'Dipalkumar Chavelikar is the visionary Founder of Vihaan Overseas Pvt. Ltd., a leading consultancy dedicated to helping students achieve their dreams of international education. With years of hands-on experience and deep knowledge of global university systems, he has successfully guided hundreds of aspirants through the complex processes of admissions, visas, and career planning.',

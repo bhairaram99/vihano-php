@@ -5,20 +5,20 @@ return ['blocks' => [
     $block('medical_hero', [
         'title' => 'Study MBBS Abroad', 'eyebrow' => 'YOUR FUTURE IN MEDICINE STARTS HERE',
         'description' => 'Receive your medical degree from the most popular countries of Europe with the best guidance of Vihaan Overseas',
-        'image' => 'assets/medical/Study-MBBS-in-Europe-2.png', 'button_text' => 'Apply Now', 'button_url' => '#consultation-form',
+        'image' => 'assets/medical/Study-MBBS-in-Europe-2.webp', 'button_text' => 'Apply Now', 'button_url' => '#consultation-form',
     ]),
     $block('intro', [
         'eyebrow' => 'STUDY MBBS IN EUROPE', 'heading' => 'Why Indian Students should study MBBS Abroad?', 'subheading' => 'Learn the Medical Magic Abroad!',
         'paragraphs' => ['Indian Students with a dream of pursuing an MBBS have a great opportunity in foreign countries like Poland, Georgia, Kazakhstan, and Vietnam where there is no need to crack any exams or face challenges to enter schools due to limited seats. MBBS abroad comes with affordability and safety, especially for Indian students. Foreign medical colleges equip you with modern infrastructure, latest medical technology, and modern laboratories.'],
-        'image' => 'assets/medical/Study-MBBS-in-Europe-2.png', 'image_position' => 'left',
+        'image' => 'assets/medical/Study-MBBS-in-Europe-2.webp', 'image_position' => 'left',
     ]),
     $block('medical_destinations', [
         'heading' => 'Four destinations. One ambition.', 'eyebrow' => 'EXPLORE YOUR MEDICAL FUTURE',
         'items' => [
-            ['title' => 'Why Choose Poland for MBBS?', 'country' => 'Poland', 'image' => 'assets/medical/Study-MBBS-in-Poland.png',
+            ['title' => 'Why Choose Poland for MBBS?', 'country' => 'Poland', 'image' => 'assets/medical/Study-MBBS-in-Poland.webp',
                 'description' => 'Poland is a popular destination for studying MBBS abroad due to its affordable tuition, high-quality medical education, and English-language courses. The universities in Poland are equipped with the latest clinical equipment and have a European infrastructure.',
                 'benefits' => ['Affordability', 'High-quality Education', 'Recognition and Licensing', 'English-taught Programs', 'Modern Facilities & Internship']],
-            ['title' => 'Why Choose Georgia for MBBS?', 'country' => 'Georgia', 'image' => 'assets/medical/Study-MBBS-in-Georgia.png',
+            ['title' => 'Why Choose Georgia for MBBS?', 'country' => 'Georgia', 'image' => 'assets/medical/Study-MBBS-in-Georgia.webp',
                 'description' => 'Georgia has become a sought-after destination for Indian students who wish to study MBBS abroad. The MBBS course in Georgia lasts for six years, including one year of internship. The first five years of the course are focused on theoretical studies, with advanced classroom and laboratory sessions.',
                 'benefits' => ['Globally Recognized Degrees', 'Focus on Practical Training', 'Highly Affordable', 'MCI-approved Medical Universities', 'Straightforward Admission Process']],
             ['title' => 'Why Choose Kazakhstan for MBBS?', 'country' => 'Kazakhstan', 'image' => 'assets/medical/1671-min.jpg',
