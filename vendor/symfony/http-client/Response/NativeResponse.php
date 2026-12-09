@@ -65,7 +65,6 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
         $info['original_url'] = implode('', $info['url']);
         $info['user_data'] = $options['user_data'];
         $info['max_duration'] = $options['max_duration'];
-        $info['max_connect_duration'] = $options['max_connect_duration'];
         ++$multi->responseCount;
         // Decorators can call __destruct() before PHP does, so the count is decremented when the response is freed
         $this->countCanary = new Canary(static function () use ($multi) {
